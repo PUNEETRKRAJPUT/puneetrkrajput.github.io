@@ -1,168 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Puneet's Pages</title>
-<meta name="description" content="Everything Puneet Kumar has built and published: learning guides, games and portfolio pages.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-:root{
-  color-scheme:light;
-  --ground:#F2F4F8; --surface:#FFFFFF; --surface-2:#E9EDF5; --ink:#131A2B; --muted:#586179;
-  --line:#C9CFDB; --accent:#2446B5; --accent-soft:#E1E7FA;
-  --t-learn:#1D7550; --t-learn-soft:#DCF0E5;
-  --t-game:#8A5A00; --t-game-soft:#FBEFD2;
-  --t-port:#2446B5; --t-port-soft:#E1E7FA;
-  --t-old:#586179; --t-old-soft:#E9EDF5;
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme:dark;
-    --ground:#0D111C; --surface:#151B2A; --surface-2:#1C2336; --ink:#E5E9F3; --muted:#9BA4BA;
-    --line:#2E3750; --accent:#93A9FF; --accent-soft:#1F2A4F;
-    --t-learn:#62CE9C; --t-learn-soft:#143025;
-    --t-game:#F0C265; --t-game-soft:#352A12;
-    --t-port:#93A9FF; --t-port-soft:#1F2A4F;
-    --t-old:#9BA4BA; --t-old-soft:#1C2336;
-  }
-}
-*{box-sizing:border-box}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:920px;margin:0 auto;padding-inline:20px;padding-block:72px 64px}
-
-header{margin-bottom:48px}
-.handle{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-.handle .mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:600;font-size:13px}
-h1{font-weight:800;font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
-.lede{font-size:20px;color:var(--muted);max-width:56ch;margin:0}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px}
-.links a{color:var(--accent);text-decoration:none;font-weight:600}
-.links a:hover{text-decoration:underline}
-
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.filters button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:6px 14px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.count{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:4px}
-
-ol.pages{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.page{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 22px;align-items:start;padding:24px 4px;border-bottom:1px solid var(--line);position:relative}
-.page:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.year{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:7px;font-variant-numeric:tabular-nums}
-.page h2{font-size:clamp(22px,3vw,27px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:0 0 6px}
-.page h2 a{text-decoration:none}
-.page h2 a::after{content:"";position:absolute;inset:0}
-.page h2 a:hover{color:var(--accent)}
-.page p{margin:0;color:var(--muted);max-width:60ch;font-size:16.5px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.tag{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
-.tag.learn{background:var(--t-learn-soft);color:var(--t-learn)}
-.tag.game{background:var(--t-game-soft);color:var(--t-game)}
-.tag.port{background:var(--t-port-soft);color:var(--t-port)}
-.tag.old{background:var(--t-old-soft);color:var(--t-old)}
-.lang{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:5px;position:relative;z-index:1}
-.open{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
-.src{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap}
-.src:hover,.open:hover{text-decoration:underline}
-.page.new .year::after{content:"new";display:block;margin-top:6px;width:max-content;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--surface);background:var(--t-learn);border-radius:4px;padding:1px 6px}
-
-footer{margin-top:40px;font-size:14px;color:var(--muted);font-family:var(--mono)}
-
-@media (max-width:640px){
-  .wrap{padding-block:44px 48px;padding-inline:16px}
-  .page{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 2px}
-  .year{padding-top:0}
-  .page.new .year::after{display:inline-block;margin:0 0 0 8px}
-  .side{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;margin-top:8px}
-}
-@media (prefers-reduced-motion: reduce){*{transition:none !important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d35">
+  <title>Puneet Kumar — Backend Engineer</title>
+  <meta name="description" content="Puneet Kumar builds event-driven Node.js and TypeScript backends and reliable AI workflows. Selected engineering work, public projects and experience.">
+  <link rel="canonical" href="https://puneetrkrajput.github.io/">
+  <meta property="og:title" content="Puneet Kumar — Backend Engineer">
+  <meta property="og:description" content="Event-driven systems, production AI workflows, and engineering that moves the numbers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://puneetrkrajput.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111d35'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='white'%3EPK%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--ink:#111d35;--muted:#52617a;--blue:#2656d9;--blue-dark:#1944b4;--paper:#fff;--wash:#f2f5fa;--line:#d9e0ec;--aqua:#a6ead8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:7rem}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-underline-offset:.23em}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px;border-radius:3px}.skip{position:absolute;top:-5rem;left:1rem;z-index:100;background:var(--ink);color:#fff;padding:.6rem 1rem}.skip:focus{top:1rem}.wrap{width:min(1160px,calc(100% - 3rem));margin-inline:auto}.site-header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;min-height:83px;gap:2rem}.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;font-size:.95rem;font-weight:750;letter-spacing:-.02em}.monogram{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;font-weight:750;letter-spacing:-.05em}.nav-links{display:flex;align-items:center;gap:1.6rem;font-size:.875rem;font-weight:650}.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--blue)}.nav .contact-link{border:1px solid var(--line);border-radius:100px;padding:.5rem 1.1rem}.eyebrow{font:600 .78rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.5rem}.hero{padding:6.8rem 0 5rem}.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4.5rem}.hero h1{font-size:clamp(3.4rem,6.4vw,5.6rem);font-weight:760;line-height:1.04;letter-spacing:-.065em;margin:0 0 1.7rem}.hero h1 span{color:var(--blue)}.intro{max-width:39rem;font-size:1.12rem;line-height:1.85;color:var(--muted);margin:0}.intro strong{font-weight:650;color:var(--ink)}.actions{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:2rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.25rem;border-radius:7px;background:var(--blue);border:1px solid var(--blue);color:#fff;text-decoration:none;font-weight:650;font-size:.93rem;transition:background .15s}.button:hover{background:var(--blue-dark)}.button.secondary{background:white;color:var(--ink);border-color:var(--line)}.button.secondary:hover{background:var(--wash)}.hero-note{font-size:.85rem;color:var(--muted);margin:1.1rem 0 0}.system{background:var(--ink);color:#fff;border-radius:18px;padding:1.8rem;box-shadow:0 20px 60px #111d3512;position:relative;overflow:hidden}.system:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff0c;border-radius:50%;right:-95px;top:-70px}.system-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.4rem;border-bottom:1px solid #ffffff23}.system-top span{font:.72rem var(--mono);letter-spacing:.06em;color:#bac8e3}.system-top .type{color:var(--aqua)}.system h2{font-size:1.6rem;line-height:1.3;letter-spacing:-.04em;margin:1.5rem 0 .4rem}.system-description{font-size:.9rem;color:#bac8e3;margin:0 0 1.6rem}.flow{display:grid;gap:.65rem;margin-bottom:1.7rem}.flow-row{display:grid;grid-template-columns:30px 1fr auto;gap:.8rem;align-items:center;padding:.8rem .9rem;border:1px solid #ffffff20;border-radius:7px;background:#ffffff04}.flow-icon{font:600 .8rem var(--mono);color:var(--aqua)}.flow-name{font-size:.9rem;font-weight:600}.flow-tech{font:.69rem var(--mono);color:#b2c2e2}.system-footer{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #ffffff23;padding-top:1.1rem;font:.72rem/1.6 var(--mono);color:#bac8e3}.system-footer strong{color:var(--aqua);font-weight:500}.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:1.75rem 0;margin-top:4.5rem;gap:1.5rem}.strip-item{display:flex;gap:1rem;align-items:baseline}.strip-item:not(:first-child){border-left:1px solid var(--line);padding-left:1.8rem}.strip strong{font-size:1.85rem;letter-spacing:-.06em;white-space:nowrap}.strip span{font-size:.87rem;color:var(--muted);line-height:1.45}.section{padding:6rem 0}.section.wash{background:var(--wash)}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:2.7rem}.section-label{font:.76rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 .9rem}h2.section-title{font-size:clamp(2.1rem,4vw,3rem);line-height:1.15;letter-spacing:-.055em;margin:0}.section-description{color:var(--muted);font-size:1rem;max-width:34rem;margin:0}.work{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:1.1rem;overflow:hidden}.work-top{padding:2.1rem 2.3rem;display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem}.work-tag{font:.72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 1rem}.work h3{font-size:1.65rem;line-height:1.25;letter-spacing:-.04em;margin:0 0 .9rem}.work p{color:var(--muted);margin:0}.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.3rem}.tag{font-size:.75rem;line-height:1.5;padding:.3rem .6rem;border:1px solid var(--line);border-radius:5px;color:var(--muted);background:#fff}.outcome{background:var(--wash);border-radius:9px;padding:1.5rem;display:flex;flex-direction:column;justify-content:center}.metric{font-size:3.35rem;line-height:1.1;letter-spacing:-.07em;font-weight:700;color:var(--blue);margin-bottom:.75rem}.metric small{font-size:1.65rem;color:var(--muted);font-weight:450;letter-spacing:-.03em}.outcome p{font-size:.9rem;max-width:28rem}.case-detail{border-top:1px solid var(--line);padding:0 2.3rem}.case-detail summary{cursor:pointer;padding:1.1rem 0;font-size:.875rem;font-weight:650;list-style-position:inside}.case-detail .detail-body{padding:0 0 1.4rem;font-size:.93rem;max-width:65rem}.case-detail ul{padding-left:1.2rem;margin:.5rem 0;color:var(--muted)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}.project{padding:1.8rem;display:flex;flex-direction:column;min-width:0}.project:not(:last-child){border-right:1px solid var(--line)}.project-status{font:.69rem/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.045em;min-height:2.5rem;margin:0 0 1rem}.project h3{font-size:1.3rem;line-height:1.35;letter-spacing:-.035em;margin:0 0 1rem}.project p{font-size:.92rem;color:var(--muted);margin:0 0 1.3rem}.project .tags{margin-top:auto;padding-top:.5rem}.project a{font-size:.875rem;font-weight:650;color:var(--blue);margin-top:1.3rem;align-self:start}.code-note{font-size:.87rem;color:var(--muted);margin:1.3rem 0 0}.experience-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:4.5rem}.timeline{border-top:1px solid var(--line)}.job{display:grid;grid-template-columns:135px 1fr;gap:1.7rem;padding:1.9rem 0;border-bottom:1px solid var(--line)}.date{font:.75rem/1.8 var(--mono);color:var(--muted)}.job h3{font-size:1.2rem;line-height:1.4;margin:0 0 .2rem;letter-spacing:-.025em}.job-role{font-size:.9rem;font-weight:650;margin:0 0 .6rem}.job p:not(.job-role){font-size:.93rem;color:var(--muted);margin:0}.stack{margin-top:2rem}.stack h3{font-size:1rem;margin:0 0 1rem}.stack p{font-size:.91rem;color:var(--muted);margin:0}.contact{background:var(--ink);color:#fff;border-radius:16px;padding:3.8rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}.contact h2{font-size:clamp(2.3rem,4vw,3.5rem);line-height:1.13;letter-spacing:-.055em;margin:0 0 1rem}.contact p{color:#bac8e3;max-width:35rem;margin:0}.contact .section-label{color:var(--aqua)}.contact-actions{display:flex;flex-direction:column;align-items:start;gap:1.25rem}.email{font-size:clamp(1rem,2vw,1.3rem);color:#fff;text-decoration:none;word-break:break-word}.email:hover{text-decoration:underline}.socials{display:flex;gap:1.4rem;font-size:.9rem;color:#bac8e3}.footer{padding:2rem 0 2.5rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.79rem}.footer a{color:var(--muted)}
+    @media(min-width:1600px){.hero{padding-top:8rem}}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr;gap:2rem}.system{padding:1.4rem}.hero{padding-top:4.5rem}.hero h1{font-size:4rem}.flow-row{grid-template-columns:24px 1fr}.flow-tech{display:none}.strip-item{display:block}.strip strong,.strip span{display:block}.strip span{margin-top:.3rem}.work-top{gap:2rem}.section-head{gap:2rem}.experience-grid{gap:2rem}.contact{padding:2.7rem;gap:2rem}.project{padding:1.4rem}}
+    @media(max-width:680px){.wrap{width:min(100% - 2rem,1160px)}.nav{min-height:72px;gap:1rem}.brand .name{display:none}.nav-links{gap:1.05rem;font-size:.8rem}.nav-links .nav-experience{display:none}.nav .contact-link{padding:.4rem .8rem}.hero{padding:3.4rem 0 3rem}.hero-grid{grid-template-columns:1fr;gap:2.6rem}.hero h1{font-size:clamp(3.2rem,13vw,4.2rem)}.intro{font-size:1rem}.eyebrow{font-size:.71rem;letter-spacing:.07em}.system{padding:1.5rem}.flow-row{grid-template-columns:28px 1fr auto}.flow-tech{display:block;font-size:.63rem}.strip{margin-top:2.5rem;gap:1rem;padding:1.4rem 0}.strip-item:not(:first-child){padding-left:1rem}.strip strong{font-size:1.45rem}.strip span{font-size:.74rem}.section{padding:3.5rem 0}.section-head,.experience-grid{grid-template-columns:1fr;gap:1.3rem}.work-top{padding:1.5rem;grid-template-columns:1fr;gap:1.4rem}.work h3{font-size:1.45rem}.metric{font-size:2.9rem}.case-detail{padding-inline:1.5rem}.project-grid{grid-template-columns:1fr}.project{padding:1.6rem;min-height:0}.project:not(:last-child){border-right:0;border-bottom:1px solid var(--line)}.project-status{min-height:0;margin-bottom:.6rem}.project .tags{margin-top:0}.experience-grid{gap:2rem}.job{grid-template-columns:1fr;gap:.5rem;padding:1.5rem 0}.date br{display:none}.contact{grid-template-columns:1fr;padding:2rem;gap:1.7rem}.contact h2{font-size:2.6rem}.footer{font-size:.73rem;gap:.75rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <p class="handle"><span class="mark">PK</span>github.com/puneetrkrajput</p>
-    <h1>Puneet's pages</h1>
-    <p class="lede">Things I've built while learning backend engineering: study guides, a game that teaches JavaScript internals, and my portfolio. Most of the learning pages work in both English and Hinglish.</p>
-    <div class="links">
-      <a href="https://github.com/puneetrkrajput">GitHub profile</a>
-      <a href="https://puneetrkrajput.github.io/Puneet-backend-portfolio/">Portfolio</a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#main" aria-label="Puneet Kumar home"><span class="monogram" aria-hidden="true">PK</span><span class="name">Puneet Kumar</span></a>
+      <div class="nav-links"><a href="#work">Work</a><a href="#code">Code</a><a class="nav-experience" href="#experience">Experience</a><a class="contact-link" href="#contact">Let’s talk</a></div>
+    </nav>
   </header>
-
-  <div class="filters" role="group" aria-label="Filter pages">
-    <button type="button" data-f="all" aria-pressed="true">All<span class="count"></span></button>
-    <button type="button" data-f="learn" aria-pressed="false">Learning<span class="count"></span></button>
-    <button type="button" data-f="game" aria-pressed="false">Games<span class="count"></span></button>
-    <button type="button" data-f="port" aria-pressed="false">Portfolio<span class="count"></span></button>
-    <button type="button" data-f="old" aria-pressed="false">Early projects<span class="count"></span></button>
-  </div>
-
-  <!-- To add a page: copy one <li class="page"> block, set data-kind (learn | game | port | old). -->
-  <ol class="pages" id="pages">
-    <li class="page new" data-kind="learn">
-      <span class="year">2026</span>
-      <div>
-        <h2><a href="./backend-zero-to-hero/">Backend Zero to Hero</a></h2>
-        <p>All 130 backend interview questions across 13 topics (indexing, transactions, caching, queues, auth, Docker, debugging and more), each taught from zero as a story before showing how to answer it out loud.</p>
-        <div class="meta"><span class="tag learn">Learning guide</span><span class="lang">English · Hinglish</span></div>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Backend engineer · Gurugram, India</p>
+          <h1 id="hero-title">Reliable backends.<br><span>Useful AI.</span></h1>
+          <p class="intro">I’m <strong>Puneet Kumar</strong>. I build event-driven services and production AI workflows at <strong>Spyne</strong>—connecting APIs, data and LLM tools with a focus on reliability and measurable outcomes.</p>
+          <div class="actions"><a class="button" href="#work">Explore my work</a><a class="button secondary" href="https://github.com/PUNEETRKRAJPUT">View GitHub</a></div>
+          <p class="hero-note">Node.js · TypeScript · NestJS · AWS</p>
+        </div>
+        <aside class="system" aria-label="Engineering focus">
+          <div class="system-top"><span>ENGINEERING FOCUS</span><span class="type">Backend + AI</span></div>
+          <h2>From request to reliable result.</h2>
+          <p class="system-description">The layers I work across.</p>
+          <div class="flow">
+            <div class="flow-row"><span class="flow-icon" aria-hidden="true">{ }</span><span class="flow-name">APIs &amp; integrations</span><span class="flow-tech">Node.js / NestJS</span></div>
+            <div class="flow-row"><span class="flow-icon" aria-hidden="true">~</span><span class="flow-name">Events &amp; workers</span><span class="flow-tech">Kafka / AWS</span></div>
+            <div class="flow-row"><span class="flow-icon" aria-hidden="true">[ ]</span><span class="flow-name">Data &amp; performance</span><span class="flow-tech">SQL / Redis</span></div>
+            <div class="flow-row"><span class="flow-icon" aria-hidden="true">✓</span><span class="flow-name">AI tools &amp; evaluation</span><span class="flow-tech">OpenAI / Braintrust</span></div>
+          </div>
+          <div class="system-footer"><span>Current role<br><strong>SDE I · Spyne</strong></span><span>Experience · Nov 2026<br><strong>About 2 years 9 months</strong></span></div>
+        </aside>
       </div>
-      <div class="side"><a class="open" href="./backend-zero-to-hero/">Open guide</a><a class="src" href="https://github.com/puneetrkrajput/puneetrkrajput.github.io/tree/main/backend-zero-to-hero">source</a></div>
-    </li>
-    <li class="page" data-kind="game">
-      <span class="year">2026</span>
-      <div>
-        <h2><a href="https://puneetrkrajput.github.io/inside-the-engine/">Inside The Engine</a></h2>
-        <p>A story-mode game that teaches JavaScript internals by letting you operate the machine by hand.</p>
-        <div class="meta"><span class="tag game">Game</span><span class="lang">English · Hinglish</span></div>
+      <div class="strip" aria-label="Selected production outcomes">
+        <div class="strip-item"><strong>50K+</strong><span>vehicles processed<br>daily in an image pipeline</span></div>
+        <div class="strip-item"><strong>9h → 1h</strong><span>image-processing<br>pipeline runtime</span></div>
+        <div class="strip-item"><strong>300+</strong><span>scenarios in an<br>LLM evaluation gate</span></div>
       </div>
-      <div class="side"><a class="open" href="https://puneetrkrajput.github.io/inside-the-engine/">Play</a><a class="src" href="https://github.com/puneetrkrajput/inside-the-engine">source</a></div>
-    </li>
-    <li class="page" data-kind="port">
-      <span class="year">2025</span>
-      <div>
-        <h2><a href="https://puneetrkrajput.github.io/Puneet-backend-portfolio/">Backend portfolio</a></h2>
-        <p>My portfolio as a backend engineer: projects, skills and how to reach me.</p>
-        <div class="meta"><span class="tag port">Portfolio</span></div>
+    </section>
+    <section class="section wash" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">Selected production work</p><h2 class="section-title" id="work-title">Engineering with<br>an observable outcome.</h2></div><p class="section-description">Examples from my backend roles at Spyne, including my earlier client assignment through Antino. The summaries describe my contributions; employer code remains private.</p></div>
+        <article class="work">
+          <div class="work-top"><div><p class="work-tag">Data pipelines · Spyne via Antino</p><h3>Making automotive image processing faster.</h3><p>Worked on Webmine image scoring and asynchronous processing for a high-volume automotive workflow.</p><div class="tags"><span class="tag">Asynchronous pipelines</span><span class="tag">AWS</span><span class="tag">Backend performance</span></div></div><div class="outcome"><div class="metric">9h <small>to</small> 1h</div><p>Processing runtime reduced while the pipeline handled images for more than 50,000 vehicles daily.</p></div></div>
+          <details class="case-detail"><summary>What the work involved</summary><div class="detail-body"><ul><li>Backend processing and image-scoring workflows for automotive SaaS.</li><li>Asynchronous workers and integrations that separate long-running processing from the request path.</li><li>Related data work included MongoDB mapping redesign across more than one million records, with reported storage and query improvements.</li></ul></div></details>
+        </article>
+        <article class="work">
+          <div class="work-top"><div><p class="work-tag">Production AI · Spyne</p><h3>Putting evaluation around AI workflows.</h3><p>Built LLM tools and prompts for inventory, bookings and related agent workflows, with evaluation and human review where needed.</p><div class="tags"><span class="tag">LLM tool calling</span><span class="tag">Braintrust</span><span class="tag">Human approval</span></div></div><div class="outcome"><div class="metric">300+ <small>scenarios</small></div><p>An LLM evaluation gate to test agent behavior, alongside a dealership-review reply agent with human approval.</p></div></div>
+          <details class="case-detail"><summary>What the work involved</summary><div class="detail-body"><ul><li>Tool schemas, prompts and backend integrations for useful agent actions.</li><li>Representative scenario testing and LLM-as-judge evaluation.</li><li>Inventory-response debugging, location lookup and explicit human approval for review replies.</li></ul></div></details>
+        </article>
       </div>
-      <div class="side"><a class="open" href="https://puneetrkrajput.github.io/Puneet-backend-portfolio/">Open</a><a class="src" href="https://github.com/puneetrkrajput/Puneet-backend-portfolio">source</a></div>
-    </li>
-    <li class="page" data-kind="old">
-      <span class="year">2023</span>
-      <div>
-        <h2><a href="https://puneetrkrajput.github.io/project/">B2B landing page</a></h2>
-        <p>An early frontend practice project: a French-language landing page for a B2B e-invoicing and EDI product, built with HTML and CSS.</p>
-        <div class="meta"><span class="tag old">Early project</span><span class="lang">French</span></div>
+    </section>
+    <section class="section" id="code" aria-labelledby="code-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">Public code &amp; learning</p><h2 class="section-title" id="code-title">Building understanding<br>by building things.</h2></div><p class="section-description">Alongside production work, I make learning projects around backend fundamentals. Their source and current status are public.</p></div>
+        <div class="project-grid">
+          <article class="project"><p class="project-status">Browser learning project</p><h3>Inside the Engine</h3><p>A story-mode project exploring JavaScript internals, with an interactive runtime, progress tracking and English/Hinglish content.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Runtime concepts</span></div><a href="https://github.com/PUNEETRKRAJPUT/inside-the-engine">Explore source</a></article>
+          <article class="project"><p class="project-status">Local learning lab · Author-tested</p><h3>Redis Quest</h3><p>A scenario-driven Redis learning game built around a local backend, PostgreSQL, caching and failure exercises. Its README documents setup and testing limits.</p><div class="tags"><span class="tag">Redis</span><span class="tag">TypeScript</span><span class="tag">Docker</span></div><a href="https://github.com/PUNEETRKRAJPUT/Redis-Quest">Explore source &amp; status</a></article>
+          <article class="project"><p class="project-status">Work in progress · Not playable yet</p><h3>Dock and Roll</h3><p>A Docker learning game under construction. The design takes learners through real commands and backend operations in a fictional ticket-booking startup.</p><div class="tags"><span class="tag">Docker</span><span class="tag">TypeScript</span><span class="tag">Developer education</span></div><a href="https://github.com/PUNEETRKRAJPUT/dock-and-roll">Explore source &amp; roadmap</a></article>
+        </div>
+        <p class="code-note">For my existing guides and earlier projects, visit the <a href="library.html">learning library</a>. Public learning projects are separate from my employers’ production systems.</p>
       </div>
-      <div class="side"><a class="open" href="https://puneetrkrajput.github.io/project/">Open</a><a class="src" href="https://github.com/puneetrkrajput/project">source</a></div>
-    </li>
-  </ol>
-
-  <footer>Hosted on GitHub Pages · puneetrkrajput.github.io</footer>
-</div>
-<script>
-(function(){
-  var items=[].slice.call(document.querySelectorAll('.page'));
-  var btns=[].slice.call(document.querySelectorAll('.filters button'));
-  btns.forEach(function(b){
-    var f=b.dataset.f;
-    var n=f==='all'?items.length:items.filter(function(i){return i.dataset.kind===f}).length;
-    b.querySelector('.count').textContent=n;
-    if(!n&&f!=='all')b.hidden=true;
-    b.addEventListener('click',function(){
-      btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-      items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.kind===f)});
-    });
-  });
-})();
-</script>
+    </section>
+    <section class="section wash" id="experience" aria-labelledby="experience-title">
+      <div class="wrap experience-grid">
+        <div><p class="section-label">Experience &amp; toolkit</p><h2 class="section-title" id="experience-title">Backend work,<br>from the ground up.</h2><div class="stack"><h3>Core toolkit</h3><p>TypeScript, JavaScript, Node.js, NestJS, Express, Sails.js, PostgreSQL, MongoDB, Redis, Kafka, AWS, Docker, Jest, GitHub Actions and Jenkins.</p><div class="tags"><span class="tag">REST APIs</span><span class="tag">Event-driven systems</span><span class="tag">Production AI</span></div></div></div>
+        <div class="timeline">
+          <article class="job"><p class="date">Jan 2026<br>Present</p><div><h3>Spyne</h3><p class="job-role">Software Development Engineer I · Backend</p><p>Direct engineering role after a client assignment through Antino. Production AI-agent tools, evaluation, API integrations, performance and security work.</p></div></article>
+          <article class="job"><p class="date">Feb 2024<br>Dec 2025</p><div><h3>Antino</h3><p class="job-role">Trainee, then Associate Software Developer</p><p>Client work for BLive, Zoca and Spyne: NestJS microservices, PostgreSQL, external integrations, asynchronous data processing and automotive SaaS backends. The Spyne assignment overlaps this period; it is not additional tenure.</p></div></article>
+          <article class="job"><p class="date">2020<br>2024</p><div><h3>GLA University</h3><p class="job-role">B.Tech · Computer Science &amp; Engineering</p><p>Mathura, India.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact"><div><p class="section-label">Start a conversation</p><h2 id="contact-title">Have a backend<br>problem to solve?</h2><p>I’m interested in backend engineering and applied-AI opportunities where reliable systems and thoughtful implementation matter. My résumé is available by email.</p></div><div class="contact-actions"><a class="email" href="mailto:puneetrkrajput@gmail.com">puneetrkrajput@gmail.com</a><div class="socials"><a href="https://www.linkedin.com/in/puneet-kumar-173111236/">LinkedIn</a><a href="https://github.com/PUNEETRKRAJPUT">GitHub</a></div></div></div>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>© 2026 Puneet Kumar · Gurugram, India</span><span>Hosted on GitHub Pages · <a href="library.html">Learning library</a></span></footer>
 </body>
 </html>
