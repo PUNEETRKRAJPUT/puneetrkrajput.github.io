@@ -4,6 +4,8 @@
 
 This is the canonical portfolio. The root site is static and has no third-party runtime dependencies. Individual products own their code and deployments. The directory links to those releases, so an update to a game or a tool does not require a second copy here.
 
+[![Portfolio with an interactive illustration of the backend stack](assets/preview.png)](https://puneetrkrajput.github.io/)
+
 ## Update the directory
 
 1. Edit [projects.json](projects.json). Use the exact public repository name as the slug, a plain-language summary, primary language, category, year, fork flag and an HTTPS source link. Use null for missing demo and docs. Check each destination before adding it. Keep drafts and private projects out.

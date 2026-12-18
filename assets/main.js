@@ -180,7 +180,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
         const order = target.classList.contains('card') ? [...target.parentElement.children].indexOf(target) : 0
         target.animate(
           [
-            { transform: 'translateY(13px)', opacity: 0.65 },
+            { transform: 'translateY(13px)', opacity: 0.9 },
             { transform: 'translateY(0)', opacity: 1 },
           ],
           { duration: 430, delay: order * 55, easing: 'cubic-bezier(.19,.7,.18,1)', fill: 'backwards' },

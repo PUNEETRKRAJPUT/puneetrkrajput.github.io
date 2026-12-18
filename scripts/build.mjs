@@ -30,6 +30,8 @@ function page(path, title, description, body) {
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}"><link rel="icon" href="/assets/icon.svg">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
+<meta property="og:image" content="${host}${path==='/projects/afterspan/'?'/afterspan/preview.png':'/assets/preview.png'}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/main.css"><script src="/assets/main.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
