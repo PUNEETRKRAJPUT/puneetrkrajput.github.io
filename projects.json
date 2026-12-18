@@ -2,29 +2,33 @@
   {
     "slug": "afterspan",
     "title": "Afterspan",
-    "summary": "Replay an outage, make an on-call decision, then run the same checks on your own logs.",
+    "summary": "Find orders that went missing, arrived late or appeared twice between an outbox, Kafka and the warehouse.",
     "category": "Tools",
     "language": "JavaScript",
     "repo": "https://github.com/PUNEETRKRAJPUT/afterspan",
     "demo": "https://puneetrkrajput.github.io/afterspan/",
-    "docs": "https://puneetrkrajput.github.io/afterspan/#guide",
+    "docs": "https://puneetrkrajput.github.io/afterspan/docs/",
     "fork": false,
     "year": 2026,
-    "label": "Incident replay studio",
-    "action": "Open studio",
-    "stack": "Node.js · OpenTelemetry · JSONL",
+    "label": "Event reconciliation",
+    "action": "Open Afterspan",
+    "stack": "Node.js · JSONL · Kafka · CDC",
     "notes": [
       [
-        "A timeout is where the story ends",
-        "A checkout request fails after a pricing release. Did the API run out of time, or did a change in cache keys send hundreds of duplicate reads to the database? The first drill stops before anyone intervenes. Follow one trace and decide which action will reduce the load."
+        "Did every order arrive?",
+        "Start with the orders written to an outbox. Compare them with change data capture records, Kafka messages, consumer receipts and warehouse rows. Afterspan follows each event across the snapshots and shows the first point where the evidence differs."
       ],
       [
-        "One detector, two jobs",
-        "Each drill includes a small JavaScript function that recognizes its signal. The browser and CLI run those same functions on your local files. A match points back to the evidence and suggests a check. The exported brief replaces service and trace names with aliases and drops raw messages."
+        "Check the scope of an AI refund",
+        "A person approves a refund. An agent calls a tool. A ledger records a payment. Compare the approval, the call and the final ledger entries to see whether the amount and recipient stayed within the approved scope."
+      ],
+      [
+        "Investigate locally",
+        "Open a sample or load your own files in the browser. A missing record is a lead. Check the capture window and delivery lag before concluding that an event was lost. The incident drills let you practice reading logs and choosing a next step."
       ]
     ],
-    "extra": "https://puneetrkrajput.github.io/afterspan/?drill=cold-start#studio",
-    "extraLabel": "Try the checkout drill"
+    "extra": "https://puneetrkrajput.github.io/afterspan/?demo=refunds",
+    "extraLabel": "Inspect a refund"
   },
   {
     "slug": "Redis-Quest",

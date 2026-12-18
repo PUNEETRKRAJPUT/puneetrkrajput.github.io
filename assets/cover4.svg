@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 236" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 100 265 232M0 50 372 236M378 30 35 204M383 81 78 236" stroke="#134879" opacity=".38" stroke-dasharray="4 5"/>
+
+     <g transform="translate(204 59)">
+     <path d="M-91 0 19-55 92-19 -18 36z" fill="#478af1" stroke="#133e77"/>
+     <path d="M-91 0 -18 36v52l-73-36z" fill="#0d3b89" stroke="#133e77"/>
+     <path d="M-18 36 92-19V33L-18 88z" fill="#1460ca" stroke="#133e77"/>
+     <g transform="matrix(1,-.5,0,1,-14,39)" stroke="#133e77" stroke-width="2" opacity=".65"><path d="M0 1v40"/><path d="M8 1v40"/><path d="M16 1v40"/><path d="M24 1v40"/><path d="M32 1v40"/><path d="M40 1v40"/><path d="M48 1v40"/><path d="M56 1v40"/><path d="M64 1v40"/><path d="M72 1v40"/><path d="M80 1v40"/><path d="M88 1v40"/><path d="M96 1v40"/></g>
+     <path d="M-85 12 -23 43v35l-62-31zM-53 30v34" fill="none" stroke="#102955" stroke-width="2"/>
+     </g>
+     <g transform="translate(111 86)">
+     <path d="M-91 0 19-55 92-19 -18 36z" fill="#68bbff" stroke="#133e77"/>
+     <path d="M-91 0 -18 36v52l-73-36z" fill="#2350a1" stroke="#133e77"/>
+     <path d="M-18 36 92-19V33L-18 88z" fill="#2985de" stroke="#133e77"/>
+     <g transform="matrix(1,-.5,0,1,-14,39)" stroke="#133e77" stroke-width="2" opacity=".65"><path d="M0 1v40"/><path d="M8 1v40"/><path d="M16 1v40"/><path d="M24 1v40"/><path d="M32 1v40"/><path d="M40 1v40"/><path d="M48 1v40"/><path d="M56 1v40"/><path d="M64 1v40"/><path d="M72 1v40"/><path d="M80 1v40"/><path d="M88 1v40"/><path d="M96 1v40"/></g>
+     <path d="M-85 12 -23 43v35l-62-31zM-53 30v34" fill="none" stroke="#102955" stroke-width="2"/>
+     </g>
+     <g transform="translate(244 112)">
+     <path d="M-91 0 19-55 92-19 -18 36z" fill="#fffdf0" stroke="#133e77"/>
+     <path d="M-91 0 -18 36v52l-73-36z" fill="#dac3ac" stroke="#133e77"/>
+     <path d="M-18 36 92-19V33L-18 88z" fill="#fff3df" stroke="#133e77"/>
+     <g transform="matrix(1,-.5,0,1,-14,39)" stroke="#133e77" stroke-width="2" opacity=".65"><path d="M0 1v40"/><path d="M8 1v40"/><path d="M16 1v40"/><path d="M24 1v40"/><path d="M32 1v40"/><path d="M40 1v40"/><path d="M48 1v40"/><path d="M56 1v40"/><path d="M64 1v40"/><path d="M72 1v40"/><path d="M80 1v40"/><path d="M88 1v40"/><path d="M96 1v40"/></g>
+     <path d="M-85 12 -23 43v35l-62-31zM-53 30v34" fill="none" stroke="#102955" stroke-width="2"/>
+     </g></svg>

@@ -1,0 +1,2 @@
+# Preserve the upstream shader strings in the generated Three.js bundle.
+assets/vendor/three.js linguist-vendored -whitespace

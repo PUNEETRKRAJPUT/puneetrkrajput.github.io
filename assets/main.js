@@ -25,10 +25,159 @@ document.addEventListener('keydown', (e) => {
     $('query').focus()
   }
 })
+// Set the theme before first paint in the generated header. Keep System live.
+const root = document.documentElement
+const darkPreference = matchMedia('(prefers-color-scheme: dark)')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const theme = $('theme'),
+  themes = $('themes'),
+  sound = $('sound')
+const save = (key, val) => {
+  try {
+    localStorage.setItem(key, val)
+  } catch {}
+}
+let switchTimer
+function appearance(mode, animate = false) {
+  if (animate) {
+    root.classList.add('switching')
+    clearTimeout(switchTimer)
+    switchTimer = setTimeout(() => root.classList.remove('switching'), 320)
+  }
+  root.dataset.mode = mode
+  root.dataset.scheme = mode === 'system' ? (darkPreference.matches ? 'dark' : 'light') : mode
+  for (const option of themes.children)
+    option.setAttribute('aria-pressed', String(option.dataset.mode === mode))
+  theme.setAttribute('aria-label', 'Choose appearance, currently ' + mode)
+}
+function showThemes(open) {
+  theme.setAttribute('aria-expanded', String(open))
+  themes.hidden = !open
+  if (open) {
+    toggle(false)
+    themes.querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+  }
+}
+theme.onclick = () => showThemes(themes.hidden)
+for (const b of themes.children)
+  b.onclick = () => {
+    appearance(b.dataset.mode, true)
+    save('pk-theme', b.dataset.mode)
+    showThemes(false)
+    theme.focus({ preventScroll: true })
+    schedule()
+  }
+appearance(root.dataset.mode || 'system')
+darkPreference.addEventListener('change', () => {
+  if (root.dataset.mode === 'system') {
+    appearance('system', true)
+    schedule()
+  }
+})
+document.addEventListener('keydown', (e) => {
+  if (themes.hidden) return
+  if (e.key === 'Escape') {
+    showThemes(false)
+    theme.focus({ preventScroll: true })
+  }
+  if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
+    e.preventDefault()
+    const buttons = [...themes.children]
+    buttons[
+      (buttons.indexOf(document.activeElement) + (e.key === 'ArrowUp' ? -1 : 1) + buttons.length) %
+        buttons.length
+    ].focus()
+  }
+})
+for (const event of ['click', 'focusin'])
+  document.addEventListener(event, (e) => {
+    if (!themes.hidden && !themes.contains(e.target) && !theme.contains(e.target)) showThemes(false)
+  })
+
+// These are short event cues. No pointer tracking, scroll or ambient audio.
+let audio,
+  enabled = false
+try {
+  enabled = localStorage.getItem('pk-sounds') === 'on'
+} catch {}
+function showSound() {
+  sound.setAttribute('aria-pressed', String(enabled))
+  sound.title = enabled ? 'Turn sound off' : 'Turn sound on'
+}
+showSound()
+function chime(kind = 'button') {
+  if (!enabled || !window.AudioContext) return
+  try {
+    audio ??= new AudioContext({ latencyHint: 'interactive' })
+    if (audio.state === 'suspended') audio.resume().catch(() => {})
+    const freqs =
+      kind === 'on'
+        ? [493.88, 739.99]
+        : kind === 'open'
+          ? [392, 587.33]
+          : kind === 'close'
+            ? [493.88, 329.63]
+            : [554.37]
+    for (const [i, hz] of freqs.entries()) {
+      const t = audio.currentTime + i * 0.047
+      const osc = audio.createOscillator(),
+        amp = audio.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(hz, t)
+      amp.gain.setValueAtTime(0, t)
+      amp.gain.linearRampToValueAtTime(kind === 'button' ? 0.022 : 0.036, t + 0.006)
+      amp.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'button' ? 0.083 : 0.174))
+      osc.connect(amp).connect(audio.destination)
+      osc.start(t)
+      osc.stop(t + 0.2)
+      osc.onended = () => {
+        osc.disconnect()
+        amp.disconnect()
+      }
+    }
+  } catch {
+    enabled = false
+    showSound()
+  }
+}
+if (!window.AudioContext) sound.hidden = true
+sound.onclick = () => {
+  enabled = !enabled
+  showSound()
+  if (enabled) chime('on')
+  else if (audio) {
+    audio.close().catch(() => {})
+    audio = null
+  }
+  save('pk-sounds', enabled ? 'on' : 'off')
+}
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('a,button')
+  if (!control || control === sound || control.id === 'device' || !event.isTrusted) return
+  chime(
+    control.hasAttribute('aria-expanded')
+      ? control.getAttribute('aria-expanded') === 'true'
+        ? 'open'
+        : 'close'
+      : 'button',
+  )
+})
+
 const device = $('device')
+// Native scroll drives the story and all charts. The renderer goes idle between
+// frames. Geometry is imported only on home, after the SVG fallback is visible.
+let renderScene = null,
+  sceneFailed = false
+let pointerX = 0,
+  pointerY = 0,
+  aimX = 0,
+  aimY = 0,
+  phase = 0,
+  spread = 0,
+  viewRequest = 0
 if (device) {
   const layers = [...device.querySelectorAll('[data-z]')]
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
   let value = 0,
     velocity = 0,
     target = 0,
@@ -38,6 +187,8 @@ if (device) {
     ignoreClick = false
   const caption = $('device-caption').querySelector('span')
   function draw() {
+    spread = value / 39
+    if (renderScene) schedule()
     for (const layer of layers)
       layer.setAttribute('transform', `translate(0 ${value * Number(layer.dataset.z)})`)
   }
@@ -77,6 +228,7 @@ if (device) {
       ignoreClick = false
       return
     }
+    chime(target ? 'close' : 'open')
     settle(!target)
   }
   device.onpointerdown = (e) => {
@@ -108,7 +260,9 @@ if (device) {
   device.onpointerup = () => {
     if (drag && ignoreClick) {
       velocity = Math.max(-360, Math.min(360, velocity))
-      settle(value + velocity * 0.12 > 19)
+      const next = value + velocity * 0.12 > 19
+      if (Boolean(target) !== next) chime(next ? 'open' : 'close')
+      settle(next)
     } else if (drag) settle(!!target)
     drag = null
   }
@@ -118,17 +272,93 @@ if (device) {
       settle(!!target)
     }
   }
+  reduced.addEventListener('change', () => {
+    drag = null
+    settle(!!target)
+  })
   if (!reduced.matches) {
     value = -21
     draw()
     settle(false)
   }
 }
+let updateIndex
 if ($('query')) {
   const query = $('query')
   const params = new URLSearchParams(location.search)
   const buttons = [...document.querySelectorAll('#categories button')]
   const rows = [...document.querySelectorAll('.entry')]
+  let focused = null,
+    hovered = null,
+    filtered = [],
+    recent = null,
+    animation
+  const disk = $('disk'),
+    stage = disk.parentElement
+  const finishes = {
+    Tools: '#ff845a',
+    Systems: '#90c7ae',
+    Web: '#ffcd77',
+    Practice: '#b8aff5',
+    Portfolio: '#a1cffc',
+  }
+  // The label follows the current row. Keyboard focus takes priority over hover.
+  updateIndex = () => {
+    if (!filtered.length) return
+    const centre = innerHeight * 0.51
+    let closest = filtered[0],
+      distance = Infinity
+    if (!focused && !hovered) {
+      for (const row of filtered) {
+        const box = row.getBoundingClientRect()
+        const gap = Math.abs(box.top + box.height / 2 - centre)
+        if (gap < distance) {
+          closest = row
+          distance = gap
+        }
+      }
+    }
+    const next = focused || hovered || closest
+    if (next === recent) return
+    recent?.classList.remove('active-file')
+    recent = next
+    next.classList.add('active-file')
+    disk.style.setProperty('--tape', finishes[next.dataset.category] || '#f9b85b')
+    $('disk-category').textContent = next.dataset.category
+    $('disk-name').textContent = next.dataset.title
+    $('disk-meta').textContent = next.querySelector('.meta').textContent
+    $('disk-count').textContent =
+      String(filtered.indexOf(next) + 1).padStart(2, '0') + ' / ' + String(filtered.length).padStart(2, '0')
+    if (!reduced.matches && stage.offsetWidth) {
+      animation?.cancel()
+      animation = disk.animate(
+        [{ transform: 'translateY(7px) rotate(-3deg)' }, { transform: 'translateY(0) rotate(-7deg)' }],
+        { duration: 350, easing: 'cubic-bezier(.19,.76,.23,1)' },
+      )
+    }
+  }
+  for (const row of rows) {
+    row.onpointerenter = (e) => {
+      if (e.pointerType === 'mouse') {
+        hovered = row
+        schedule()
+      }
+    }
+    row.onpointerleave = () => {
+      if (hovered === row) {
+        hovered = null
+        schedule()
+      }
+    }
+    row.addEventListener('focusin', () => {
+      focused = row
+      schedule()
+    })
+    row.addEventListener('focusout', () => {
+      focused = null
+      schedule()
+    })
+  }
   let category = buttons.find((b) => b.dataset.value === params.get('category'))?.dataset.value || 'All'
   query.value = params.get('q') || ''
   function update() {
@@ -140,6 +370,11 @@ if ($('query')) {
         !value.split(/\s+/).every((word) => row.dataset.name.includes(word))
       if (!row.hidden) count++
     }
+    focused = hovered = null
+    recent?.classList.remove('active-file')
+    recent = null
+    filtered = rows.filter((row) => !row.hidden)
+    stage.hidden = filtered.length < 3
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === category)))
     $('selected').hidden = !!value || category !== 'All'
     $('empty').hidden = !!count
@@ -151,6 +386,7 @@ if ($('query')) {
     ])
       val ? url.searchParams.set(key, val) : url.searchParams.delete(key)
     history.replaceState(null, '', url)
+    schedule()
   }
   buttons.forEach(
     (b) =>
@@ -169,25 +405,140 @@ if ($('query')) {
   update()
 }
 
-// Start from already readable content. Intersection only adds a small, one-time entrance.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+const stages = [...document.querySelectorAll('.stage')]
+const jobs = [...document.querySelectorAll('.history .job')]
+const cards = [...document.querySelectorAll('.cover,.chart,.bookmarks')]
+const machine = device?.parentElement
+const experienceLink = document.querySelector('nav [href="/#experience"]')
+const clamp = (n) => Math.max(0, Math.min(n, 1))
+function schedule() {
+  if (!viewRequest) viewRequest = requestAnimationFrame(paintFrame)
+}
+function render() {
+  if (!renderScene || sceneFailed) return
+  try {
+    renderScene({ phase, spread, x: pointerX, y: pointerY, night: root.dataset.scheme === 'dark' })
+    device.classList.add('ready')
+  } catch {
+    sceneFailed = true
+    device.classList.remove('ready')
+  }
+}
+function paintFrame() {
+  viewRequest = 0
+  updateIndex?.()
+  const h = window.innerHeight
+  const max = document.documentElement.scrollHeight - h
+  const small = innerWidth <= 780
+  const machineBox = machine?.getBoundingClientRect()
+  const mark =
+    machineBox && small ? 74 + machineBox.height + Math.max(65, (h - 74 - machineBox.height) * 0.46) : h * 0.5
+  const centers = stages.map((el) => {
+    const b = el.getBoundingClientRect()
+    return b.top + b.height * 0.5
+  })
+  const jobCenters = jobs.map((el) => {
+    const b = el.getBoundingClientRect()
+    return Math.abs(b.top + b.height * 0.5 - h * 0.49)
+  })
+  const exp = $('experience')?.getBoundingClientRect()
+  const rects = cards.map((el) => el.getBoundingClientRect())
+  root.style.setProperty('--read', String(max > 0 ? clamp(scrollY / max) : 0))
+  if (centers.length) {
+    let next = clamp(1 + (mark - centers[0]) / (small ? h * 0.38 : h * 0.61))
+    for (let i = 1; i < centers.length; i++)
+      next += clamp((mark - centers[i - 1]) / Math.max(1, centers[i] - centers[i - 1]))
+    phase = reduced.matches ? 0 : next
+    const active = next > 0.5 ? Math.round(next) : 0
+    machine.dataset.active = String(active)
+    stages.forEach((stage, i) => stage.classList.toggle('current', i + 1 === active))
+    jobs.forEach((job, i) =>
+      job.classList.toggle('current', i === jobCenters.indexOf(Math.min(...jobCenters))),
+    )
+    experienceLink?.classList.toggle('current', exp && exp.top < h * 0.5 && exp.bottom > h * 0.5)
+    if (machineBox.top < h && machineBox.bottom > 0) {
+      pointerX = reduced.matches ? 0 : pointerX + (aimX - pointerX) * 0.17
+      pointerY = reduced.matches ? 0 : pointerY + (aimY - pointerY) * 0.17
+      render()
+      if (!reduced.matches && Math.abs(pointerX - aimX) + Math.abs(pointerY - aimY) > 0.002) schedule()
+    }
+  }
+  cards.forEach((el, i) => {
+    const rect = rects[i]
+    if (!rect.height || rect.top > h || rect.bottom < 0) return
+    const progress = reduced.matches ? 1 : clamp((h - rect.top) / Math.min(h * 0.43, rect.height + 120))
+    el.style.setProperty('--progress', progress.toFixed(3))
+    if (el.classList.contains('art0'))
+      el.style.setProperty(
+        '--scan',
+        (reduced.matches ? 50 : 12 + clamp((h - rect.top) / (h + rect.height)) * 76) + '%',
+      )
+    if (el.classList.contains('bookmarks'))
+      [...el.children].forEach((bar, n) => {
+        const d = clamp(progress * 1.75 - n * 0.017)
+        bar.style.transform = 'scaleY(' + (0.25 + 0.75 * d) + ') rotate(' + (1 - d) * 16 + 'deg)'
+      })
+  })
+}
+if (device) {
+  const canvas = $('assembly')
+  const fail = () => {
+    sceneFailed = true
+    device.classList.remove('ready')
+  }
+  canvas.addEventListener('webglcontextlost', fail)
+  device.addEventListener('pointermove', (e) => {
+    if (reduced.matches || e.pointerType !== 'mouse' || e.buttons) return
+    const r = device.getBoundingClientRect()
+    aimX = (2 * (e.clientX - r.x)) / r.width - 1
+    aimY = (2 * (e.clientY - r.y)) / r.height - 1
+    schedule()
+  })
+  device.addEventListener('pointerleave', () => {
+    aimX = 0
+    aimY = 0
+    schedule()
+  })
+  if (!navigator.connection?.saveData) {
+    import('./machine.js')
+      .then(({ assembly }) => {
+        renderScene = assembly(canvas)
+        canvas.hidden = false
+        schedule()
+      })
+      .catch(fail)
+  }
+}
+addEventListener('scroll', schedule, { passive: true })
+addEventListener('resize', schedule)
+addEventListener('pageshow', schedule)
+reduced.addEventListener('change', schedule)
+document.fonts.ready.then(schedule)
+schedule()
+
+// Opacity stays above the text contrast threshold even during the entrance.
+if ('IntersectionObserver' in window) {
   const enter = new IntersectionObserver(
     (items) => {
       for (const { target, isIntersecting } of items) {
         if (!isIntersecting) continue
         enter.unobserve(target)
-        if (target.getBoundingClientRect().top < innerHeight * 0.48) continue
-        const order = target.classList.contains('card') ? [...target.parentElement.children].indexOf(target) : 0
+        if (reduced.matches || target.getBoundingClientRect().top < innerHeight * 0.38) continue
+        const i = target.classList.contains('card') ? [...target.parentElement.children].indexOf(target) : 0
         target.animate(
           [
-            { transform: 'translateY(13px)', opacity: 0.9 },
-            { transform: 'translateY(0)', opacity: 1 },
+            { transform: 'translateY(23px)', opacity: 0.9 },
+            { transform: 'none', opacity: 1 },
           ],
-          { duration: 430, delay: order * 55, easing: 'cubic-bezier(.19,.7,.18,1)', fill: 'backwards' },
+          { duration: 535, delay: i * 60, easing: 'cubic-bezier(.19,.78,.2,1)', fill: 'backwards' },
         )
       }
     },
-    { threshold: 0.12 },
+    { threshold: 0.09 },
   )
-  document.querySelectorAll('.card,.cases article,.job').forEach((item) => enter.observe(item))
+  document
+    .querySelectorAll(
+      '.card,.cases article,.job,.entry,.shelf a,.case article,.stage,.head,.pageheading,footer .row',
+    )
+    .forEach((item) => enter.observe(item))
 }

@@ -20,6 +20,9 @@ const paths = [
   ...data.filter((d) => d.notes).map((d) => '/projects/' + d.slug.toLowerCase() + '/'),
 ]
 const file = (path) => '.' + path + (path.endsWith('/') ? 'index.html' : '')
+for (const asset of ['machine.js', 'vendor/three.js', 'vendor/three-LICENSE.txt']) {
+  assert.ok(existsSync('assets/' + asset), asset)
+}
 const root = 'https://puneetrkrajput.github.io'
 for (const path of paths) {
   const html = read(file(path))
@@ -27,6 +30,9 @@ for (const path of paths) {
   assert.equal(html.match(/<h1>/g)?.length, 1)
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
   assert.equal(new Set(ids).size, ids.length)
+  for (const control of ['theme', 'sound']) assert.ok(ids.includes(control), path + ' ' + control)
+  if (path === '/')
+    for (const section of ['device', 'ingress', 'queue', 'storage']) assert.ok(ids.includes(section), section)
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(href, root + path)
     if (url.origin !== root) continue

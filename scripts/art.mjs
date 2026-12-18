@@ -138,6 +138,45 @@ ${shade('basewall', [
 export function cover(n) {
   const wrap = (inner) =>
     `<svg viewBox="0 0 400 236" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`
+  if (n === 3)
+    return wrap(`
+    <g transform="translate(200 118) rotate(-8)">
+      <rect x="-118" y="-72" width="248" height="160" rx="12" fill="#896326" stroke="#603818"/>
+      <rect x="-126" y="-81" width="248" height="160" rx="12" fill="#242121" stroke="#473111"/>
+      ${repeat(18, (i) => `<rect x="${-117 + i * 13}" y="-73" rx="2" width="8" height="8" fill="#f9db9e"/><rect x="${-117 + i * 13}" y="63" rx="2" width="8" height="8" fill="#f9db9e"/>`)}
+      <rect x="-117" y="-58" width="231" height="87" rx="3" fill="#f8eac2"/>
+      <g stroke="#5f491d" stroke-width="1.5"><path d="M-74 -14H-40L-17-38M-40-14 -17 9M5-38H29L50-14M5 9H29L50-14H80" fill="none"/>
+      ${[
+        [-84, -14, '#d68544'],
+        [-8, -38, '#ffc34d'],
+        [-8, 9, '#ffc34d'],
+        [87, -14, '#d68544'],
+      ]
+        .map(([x, y, c]) => `<rect x="${x - 13}" y="${y - 9}" width="26" height="18" rx="3" fill="${c}"/>`)
+        .join('')}</g>
+      ${repeat(75, (i) => `<path d="M${-112 + i * 3} ${45 - 9 * Math.sin(i * 0.22) * Math.cos(i * 2.35)}V${45 + 9 * Math.sin(i * 0.22) * Math.cos(i * 2.35)}" stroke="#ffb865" stroke-width="1.5"/>`)}
+      <circle cx="92" cy="29" r="36" fill="#ff6743" stroke="#452816" stroke-width="2"/>
+      <path d="M84 14 106 29 84 44Z" fill="#fff6da"/>
+    </g>`)
+  if (n === 4)
+    return wrap(`
+    <path d="M0 100 265 232M0 50 372 236M378 30 35 204M383 81 78 236" stroke="#134879" opacity=".38" stroke-dasharray="4 5"/>
+${[
+      [204, 59, '#1460ca', '#0d3b89', '#478af1'],
+      [111, 86, '#2985de', '#2350a1', '#68bbff'],
+      [244, 112, '#fff3df', '#dac3ac', '#fffdf0'],
+    ]
+      .map(
+        ([x, y, front, side, roof]) => `
+     <g transform="translate(${x} ${y})">
+     <path d="M-91 0 19-55 92-19 -18 36z" fill="${roof}" stroke="#133e77"/>
+     <path d="M-91 0 -18 36v52l-73-36z" fill="${side}" stroke="#133e77"/>
+     <path d="M-18 36 92-19V33L-18 88z" fill="${front}" stroke="#133e77"/>
+     <g transform="matrix(1,-.5,0,1,-14,39)" stroke="#133e77" stroke-width="2" opacity=".65">${repeat(13, (i) => `<path d="M${i * 8} 1v40"/>`)}</g>
+     <path d="M-85 12 -23 43v35l-62-31zM-53 30v34" fill="none" stroke="#102955" stroke-width="2"/>
+     </g>`,
+      )
+      .join('')}`)
   if (n === 0)
     return wrap(
       `<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#32403a"/></pattern></defs><rect width="400" height="236" fill="url(#dots)"/>${repeat(
@@ -169,9 +208,9 @@ export function cover(n) {
       [100, '#f21e0e'],
     ])}</defs>
 <path d="M0 195 400 2M0 235 400 42M0 0 400 193M0 40 400 233" stroke="#bc5a3c" opacity=".25" stroke-dasharray="4 4"/>
-<g transform="translate(200 87) scale(.52)">${[116, 58, 0].map((y) => `<g transform="translate(0 ${y})"><path d="${side(36)}" fill="url(#red)"/><path d="${diamond}" fill="url(#ruby)"/></g>`).join('')}
-<g fill="#fff2db"><ellipse cx="-65" rx="34" ry="17"/><path d="M5 -70 20 -52 54 -52 28 -41 42 -23 5 -34 -28 -23 -17 -40 -44 -52 -10 -52Z"/><path d="m-24 30 72 -12 -15 43Z"/></g><path d="M50 -4 96 -27 137 -5 91 17z" fill="#8d1d0b"/><path d="M96 -27V14L137 -5Z" fill="#e39168"/></g>`)
+<g transform="translate(200 87) scale(.52)">${[116, 58, 0].map((y) => `<g transform="translate(0 ${y})"><g class="redis-slab"><path d="${side(36)}" fill="url(#red)"/><path d="${diamond}" fill="url(#ruby)"/></g></g>`).join('')}
+<g class="top-slab"><g fill="#fff2db"><ellipse cx="-65" rx="34" ry="17"/><path d="M5 -70 20 -52 54 -52 28 -41 42 -23 5 -34 -28 -23 -17 -40 -44 -52 -10 -52Z"/><path d="m-24 30 72 -12 -15 43Z"/></g><path d="M50 -4 96 -27 137 -5 91 17z" fill="#8d1d0b"/><path d="M96 -27V14L137 -5Z" fill="#e39168"/></g></g>`)
   return wrap(
-    `<g transform="translate(200 121) rotate(-9)"><rect x="-100" y="-49" width="243" height="143" fill="#8471dd" stroke="#43396a" stroke-width="1.5" rx="13"/><rect x="-112" y="-64" width="243" height="143" fill="#aa97ff" stroke="#43396a" stroke-width="1.5" rx="13"/><rect x="-125" y="-80" width="243" height="143" fill="#fffbf2" stroke="#43396a" stroke-width="1.5" rx="13"/><path d="M-125 -52H118" stroke="#43396a"/>${repeat(3, (i) => `<circle cx="${-109 + i * 11}" cy="-66" r="3.2" fill="#43396a"/>`)}<path d="M-100 -25h58m-40 19h89m-89 19h55m-73 19h80" stroke="#9980ec" stroke-width="8" stroke-linecap="round"/><rect x="34" y="-17" width="95" height="95" rx="11" stroke="#43396a" fill="#fce35c" stroke-width="1.6" transform="rotate(16 80 30)"/><text font-family="Inter,sans-serif" font-weight="700" font-size="48" x="62" y="61" fill="#27252a" transform="rotate(16 80 30)">JS</text></g>`,
+    `<g transform="translate(200 121) rotate(-9)"><rect x="-100" y="-49" width="243" height="143" fill="#8471dd" stroke="#43396a" stroke-width="1.5" rx="13"/><rect x="-112" y="-64" width="243" height="143" fill="#aa97ff" stroke="#43396a" stroke-width="1.5" rx="13"/><rect x="-125" y="-80" width="243" height="143" fill="#fffbf2" stroke="#43396a" stroke-width="1.5" rx="13"/><path d="M-125 -52H118" stroke="#43396a"/>${repeat(3, (i) => `<circle cx="${-109 + i * 11}" cy="-66" r="3.2" fill="#43396a"/>`)}<path d="M-100 -25h58m-40 19h89m-89 19h55m-73 19h80" stroke="#9980ec" stroke-width="8" stroke-linecap="round"/><g class="js-badge"><rect x="34" y="-17" width="95" height="95" rx="11" stroke="#43396a" fill="#fce35c" stroke-width="1.6" transform="rotate(16 80 30)"/><text font-family="Inter,sans-serif" font-weight="700" font-size="48" x="62" y="61" fill="#27252a" transform="rotate(16 80 30)">JS</text></g></g>`,
   )
 }

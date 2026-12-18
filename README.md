@@ -2,7 +2,7 @@
 
 [Portfolio](https://puneetrkrajput.github.io/) · [Projects](https://puneetrkrajput.github.io/projects/) · [Learning library](https://puneetrkrajput.github.io/library.html)
 
-This is the canonical portfolio. The root site is static and has no third-party runtime dependencies. Individual products own their code and deployments. The directory links to those releases, so an update to a game or a tool does not require a second copy here.
+This is the canonical portfolio. The site serves static HTML, local fonts and artwork. The home page progressively loads a local Three.js bundle to render the server. Individual products own their code and deployments. The directory links to those releases, so an update to a game or a tool does not require a second copy here.
 
 [![Portfolio with an interactive illustration of the backend stack](assets/preview.png)](https://puneetrkrajput.github.io/)
 
@@ -19,6 +19,19 @@ python3 -m http.server 4179 --bind 127.0.0.1
 ```
 
 Open [the local home](http://127.0.0.1:4179/). Try a search, reload a filtered URL, navigate using the keyboard and test a narrow screen. Run `node scripts/check.mjs` alone for offline validation. The public check compares the directory with GitHub’s public repository list and checks linked Pages destinations. It runs every Monday and on manual dispatch. It only reports changes. New descriptions and links require editorial review.
+
+## Interactive hardware
+
+The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance and sound controls remember your choices in local storage. Sound is off by default and uses short synthesized tones for actions.
+
+For routine edits, use the build command above. To rebuild the optional browser runtime, use the [entry module](scripts/three-entry.mjs) and keep the [Three.js MIT license](assets/vendor/three-LICENSE.txt) alongside the bundle.
+
+```sh
+tmp=$(mktemp -d)
+npm install --prefix "$tmp" --ignore-scripts --no-audit --no-fund three@0.187.0 esbuild@0.28.2
+NODE_PATH="$tmp/node_modules" "$tmp/node_modules/.bin/esbuild" scripts/three-entry.mjs --bundle --format=esm --minify --legal-comments=inline --outfile=assets/vendor/three.js
+cp "$tmp/node_modules/three/LICENSE" assets/vendor/three-LICENSE.txt
+```
 
 ## Publishing and recovery
 
