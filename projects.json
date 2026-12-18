@@ -1,0 +1,395 @@
+[
+  {
+    "slug": "afterspan",
+    "title": "Afterspan",
+    "summary": "Replay an outage, make an on-call decision, then run the same checks on your own logs.",
+    "category": "Tools",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/afterspan",
+    "demo": "https://puneetrkrajput.github.io/afterspan/",
+    "docs": "https://puneetrkrajput.github.io/afterspan/#guide",
+    "fork": false,
+    "year": 2026,
+    "label": "Incident replay studio",
+    "action": "Open studio",
+    "stack": "Node.js · OpenTelemetry · JSONL",
+    "notes": [
+      [
+        "A timeout is where the story ends",
+        "A checkout request fails after a pricing release. Did the API run out of time, or did a change in cache keys send hundreds of duplicate reads to the database? The first drill stops before anyone intervenes. Follow one trace and decide which action will reduce the load."
+      ],
+      [
+        "One detector, two jobs",
+        "Each drill includes a small JavaScript function that recognizes its signal. The browser and CLI run those same functions on your local files. A match points back to the evidence and suggests a check. The exported brief replaces service and trace names with aliases and drops raw messages."
+      ]
+    ],
+    "extra": "https://puneetrkrajput.github.io/afterspan/?drill=cold-start#studio",
+    "extraLabel": "Try the checkout drill"
+  },
+  {
+    "slug": "Redis-Quest",
+    "title": "Redis Quest",
+    "summary": "Fix a fantasy cricket app through 101 levels with real Redis and PostgreSQL running on your Mac.",
+    "category": "Systems",
+    "language": "TypeScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/Redis-Quest",
+    "demo": null,
+    "docs": "https://puneetrkrajput.github.io/Redis-Quest/",
+    "fork": false,
+    "year": 2026,
+    "label": "Local learning game",
+    "action": "Read the guide",
+    "stack": "TypeScript · Redis · PostgreSQL · Docker",
+    "notes": [
+      [
+        "What breaks on match day?",
+        "A fantasy cricket app starts small. Then a crowd hits the scoreboard at once. You diagnose the bottleneck, use Redis commands and write code against a seeded database. The game checks the result against real services on your machine."
+      ],
+      [
+        "A correct answer can still be expensive",
+        "The grader can spot traffic and behavior problems even when the returned value looks right. Explore the 115-command index before starting a local session. The current release candidate targets Apple Silicon Macs."
+      ]
+    ],
+    "extra": "https://puneetrkrajput.github.io/Redis-Quest/levels.html",
+    "extraLabel": "Browse all 101 levels"
+  },
+  {
+    "slug": "inside-the-engine",
+    "title": "Inside the Engine",
+    "summary": "Step through the JavaScript runtime in 38 levels, from the call stack to the event loop.",
+    "category": "Systems",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/inside-the-engine",
+    "demo": "https://puneetrkrajput.github.io/inside-the-engine/",
+    "docs": null,
+    "fork": false,
+    "year": 2026,
+    "label": "JavaScript learning game",
+    "action": "Play in browser",
+    "stack": "JavaScript · Browser · English & Hinglish",
+    "notes": [
+      [
+        "What runs next?",
+        "A line of JavaScript can schedule work that runs much later. In this browser game you step through a runtime, move frames and predict what a callback can still see."
+      ],
+      [
+        "Learn by predicting",
+        "The map breaks the runtime into short levels. Try a prediction, watch the state change, then check the explanation. Switch between English and Hinglish and use the notebook to revisit a concept."
+      ]
+    ]
+  },
+  {
+    "slug": "DDIA-REEL-ENGINE",
+    "title": "DDIA ReelEngine",
+    "summary": "Turn systems lessons into narrated videos locally with a Python studio, speech synthesis and FFmpeg.",
+    "category": "Tools",
+    "language": "Python",
+    "repo": "https://github.com/PUNEETRKRAJPUT/DDIA-REEL-ENGINE",
+    "demo": null,
+    "docs": "https://github.com/PUNEETRKRAJPUT/DDIA-REEL-ENGINE/blob/main/studio/README.md",
+    "fork": false,
+    "year": 2026,
+    "label": "Video production tool",
+    "action": "Read studio docs",
+    "stack": "Python · FFmpeg · Speech synthesis",
+    "notes": [
+      [
+        "From systems notes to a video",
+        "A systems explanation needs a script, a voice track and visuals that land together. ReelEngine gives those parts a local production workflow."
+      ],
+      [
+        "Start with the studio",
+        "The studio guide covers the Python environment and local tools. Review the narration and media assets before rendering a final video."
+      ]
+    ]
+  },
+  {
+    "slug": "dock-and-roll",
+    "title": "Dock and Roll",
+    "summary": "A Docker game in development where you use real terminal commands to run a fictional ticketing startup.",
+    "category": "Systems",
+    "language": "TypeScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/dock-and-roll",
+    "demo": null,
+    "docs": "https://github.com/PUNEETRKRAJPUT/dock-and-roll/blob/main/docs/PLAN.md",
+    "fork": false,
+    "year": 2026,
+    "label": "In development",
+    "action": "Read the roadmap",
+    "stack": "TypeScript · Docker · Developer education",
+    "notes": [
+      [
+        "Learning Docker on the job",
+        "A ticketing startup gives each command a purpose. The planned game puts you in charge of building images and running services while the product grows."
+      ],
+      [
+        "Current status",
+        "The project is still in development. The repository contains the design and implementation plan. There is no playable release yet."
+      ]
+    ]
+  },
+  {
+    "slug": "cubeapm-cli",
+    "title": "CubeAPM CLI",
+    "summary": "A fork of Piyush Gambhir’s command-line tool for querying traces, metrics and logs in CubeAPM.",
+    "category": "Tools",
+    "language": "Go",
+    "repo": "https://github.com/PUNEETRKRAJPUT/cubeapm-cli",
+    "demo": null,
+    "docs": "https://projects.piyushgambhir.com/cubeapm-cli/",
+    "fork": true,
+    "year": 2026
+  },
+  {
+    "slug": "Real-Time-Chat-App-using-php-main",
+    "title": "PHP Chat Room",
+    "summary": "A browser chat room with PHP endpoints for posting and reading messages and a SQL database for storage.",
+    "category": "Web",
+    "language": "PHP",
+    "repo": "https://github.com/PUNEETRKRAJPUT/Real-Time-Chat-App-using-php-main",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2024
+  },
+  {
+    "slug": "whatSaimonSays",
+    "title": "Simon Says",
+    "summary": "Remember the sequence of colored tiles and repeat it as the pattern grows.",
+    "category": "Web",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/whatSaimonSays",
+    "demo": "https://what-saimon-says.vercel.app/",
+    "docs": null,
+    "fork": false,
+    "year": 2024
+  },
+  {
+    "slug": "weatherApp",
+    "title": "Weather App",
+    "summary": "An early JavaScript weather app with a city search and illustrated forecasts.",
+    "category": "Web",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/weatherApp",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2024
+  },
+  {
+    "slug": "project",
+    "title": "B2B Landing Page",
+    "summary": "An early French-language HTML and CSS exercise. Some external images and the contact page are unavailable.",
+    "category": "Web",
+    "language": "CSS",
+    "repo": "https://github.com/PUNEETRKRAJPUT/project",
+    "demo": "https://puneetrkrajput.github.io/project/",
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "FrontendDigitus",
+    "title": "Digitus",
+    "summary": "A collection of service, blog and contact pages for a business software site.",
+    "category": "Web",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/FrontendDigitus",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "ProjectLive",
+    "title": "Invoice Dashboard",
+    "summary": "A PHP prototype for creating invoices and reviewing them from a dashboard.",
+    "category": "Web",
+    "language": "PHP",
+    "repo": "https://github.com/PUNEETRKRAJPUT/ProjectLive",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "PGLIFE_PROJECT_1",
+    "title": "PG Life",
+    "summary": "Explore rental listings, compare property details and review a tenant dashboard in a static housing prototype.",
+    "category": "Web",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/PGLIFE_PROJECT_1",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "mini-project-II",
+    "title": "Event Ticketing",
+    "summary": "A PHP event booking project with checkout, tickets and separate user and admin dashboards.",
+    "category": "Web",
+    "language": "PHP",
+    "repo": "https://github.com/PUNEETRKRAJPUT/mini-project-II",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "billing",
+    "title": "Client Billing",
+    "summary": "An early PHP app for managing clients, users and bills with a Bootstrap interface.",
+    "category": "Web",
+    "language": "PHP",
+    "repo": "https://github.com/PUNEETRKRAJPUT/billing",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "web-dev2024",
+    "title": "Web Development Exercises",
+    "summary": "Practice layouts for a music player, pricing page and pet adoption site using CSS and Bootstrap.",
+    "category": "Practice",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/web-dev2024",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2024
+  },
+  {
+    "slug": "Web-dev",
+    "title": "CSS Assignments",
+    "summary": "Short HTML and CSS assignments for practicing page structure and styling.",
+    "category": "Practice",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/Web-dev",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2024
+  },
+  {
+    "slug": "Leetcode",
+    "title": "LeetCode in Java",
+    "summary": "Java solutions to algorithm problems, from linked lists and backtracking to dynamic programming.",
+    "category": "Practice",
+    "language": "Java",
+    "repo": "https://github.com/PUNEETRKRAJPUT/Leetcode",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "UnderStand-HTML",
+    "title": "HTML Foundations",
+    "summary": "Early HTML exercises covering page structure, links and a payment form.",
+    "category": "Practice",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/UnderStand-HTML",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "HTML-CSS-JS-Small-projects",
+    "title": "Browser Mini Projects",
+    "summary": "Small JavaScript projects including tic-tac-toe, a color guessing game and a countdown timer.",
+    "category": "Practice",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/HTML-CSS-JS-Small-projects",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "ALL-BASICS-JAVASCRIPT",
+    "title": "JavaScript Basics",
+    "summary": "Standalone browser exercises for working with strings, numbers and unit conversions.",
+    "category": "Practice",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/ALL-BASICS-JAVASCRIPT",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "DSALEARN",
+    "title": "Data Structures in Java",
+    "summary": "Java exercises on arrays, bit manipulation, strings and search algorithms.",
+    "category": "Practice",
+    "language": "Java",
+    "repo": "https://github.com/PUNEETRKRAJPUT/DSALEARN",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "oops",
+    "title": "Java Objects",
+    "summary": "Short examples of access modifiers, static members and object references in Java.",
+    "category": "Practice",
+    "language": "Java",
+    "repo": "https://github.com/PUNEETRKRAJPUT/oops",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2023
+  },
+  {
+    "slug": "puneetrkrajput.github.io",
+    "title": "Portfolio and Guides",
+    "summary": "The source of this website and Backend Zero to Hero, an interview guide in Hinglish and English.",
+    "category": "Portfolio",
+    "language": "HTML",
+    "repo": "https://github.com/PUNEETRKRAJPUT/puneetrkrajput.github.io",
+    "demo": "https://puneetrkrajput.github.io/",
+    "docs": "https://puneetrkrajput.github.io/backend-zero-to-hero/",
+    "fork": false,
+    "year": 2026
+  },
+  {
+    "slug": "PUNEETRKRAJPUT",
+    "title": "GitHub Profile",
+    "summary": "My GitHub introduction, selected work and links to independent learning projects.",
+    "category": "Portfolio",
+    "language": "Markdown",
+    "repo": "https://github.com/PUNEETRKRAJPUT/PUNEETRKRAJPUT",
+    "demo": "https://github.com/PUNEETRKRAJPUT",
+    "docs": null,
+    "fork": false,
+    "year": 2026
+  },
+  {
+    "slug": "Puneet-backend-portfolio",
+    "title": "Earlier Portfolio",
+    "summary": "An earlier React and Vite portfolio with backend work, skills and experience.",
+    "category": "Portfolio",
+    "language": "JavaScript",
+    "repo": "https://github.com/PUNEETRKRAJPUT/Puneet-backend-portfolio",
+    "demo": "https://puneetrkrajput.github.io/Puneet-backend-portfolio/",
+    "docs": null,
+    "fork": false,
+    "year": 2025
+  },
+  {
+    "slug": "my-portfolio",
+    "title": "Voice Portfolio Concept",
+    "summary": "A README outlining an idea for a voice-enabled portfolio. No implementation yet.",
+    "category": "Portfolio",
+    "language": "Markdown",
+    "repo": "https://github.com/PUNEETRKRAJPUT/my-portfolio",
+    "demo": null,
+    "docs": null,
+    "fork": false,
+    "year": 2026
+  }
+]

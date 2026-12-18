@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+const read = (p) => readFileSync(p, 'utf8')
+const data = JSON.parse(read('projects.json'))
+const names = new Set()
+for (const d of data) {
+  assert.ok(/^[a-z0-9._-]+$/i.test(d.slug))
+  assert(!names.has(d.slug.toLowerCase()), d.slug)
+  names.add(d.slug.toLowerCase())
+  assert.equal(d.repo, 'https://github.com/PUNEETRKRAJPUT/' + d.slug)
+  for (const key of ['title', 'summary', 'category', 'language']) assert(d[key].trim())
+  for (const url of [d.demo, d.docs, d.extra].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:')
+  assert.equal(typeof d.fork, 'boolean')
+  if (d.notes) assert.ok(d.stack && d.action && (d.demo || d.docs))
+}
+const paths = [
+  '/',
+  '/projects/',
+  '/library.html',
+  ...data.filter((d) => d.notes).map((d) => '/projects/' + d.slug.toLowerCase() + '/'),
+]
+const file = (path) => '.' + path + (path.endsWith('/') ? 'index.html' : '')
+const root = 'https://puneetrkrajput.github.io'
+for (const path of paths) {
+  const html = read(file(path))
+  assert(html.includes('rel="canonical" href="' + root + path + '"'))
+  assert.equal(html.match(/<h1>/g)?.length, 1)
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length)
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const url = new URL(href, root + path)
+    if (url.origin !== root) continue
+    const local = file(url.pathname)
+    if (!existsSync(local)) {
+      assert(
+        data.some((d) =>
+          [d.demo, d.docs, d.extra].some(
+            (dest) =>
+              dest &&
+              new URL(dest).origin === root &&
+              new URL(dest).pathname !== '/' &&
+              url.pathname.startsWith(new URL(dest).pathname),
+          ),
+        ),
+        href,
+      )
+    } else if (url.hash) assert.ok(read(local).includes('id="' + url.hash.slice(1) + '"'), href)
+  }
+}
+assert.equal((read(file('/projects/')).match(/class="entry"/g) || []).length, data.length)
+console.log('Checked', paths.length, 'pages and', data.length, 'public projects.')
+
+if (process.argv.includes('--public')) {
+  // Query only the anonymous public endpoint. No account credentials or write access.
+  const publicNames = new Set()
+  for (let page = 1; ; page++) {
+    const result = await fetch(
+      'https://api.github.com/users/PUNEETRKRAJPUT/repos?type=owner&per_page=100&page=' + page,
+      { signal: AbortSignal.timeout(15000) },
+    )
+    if (!result.ok) throw Error('GitHub inventory check failed with HTTP ' + result.status)
+    const list = await result.json()
+    for (const d of list) if (!d.private) publicNames.add(d.name.toLowerCase())
+    if (list.length < 100) break
+  }
+  for (const name of publicNames) if (!names.has(name)) console.error('New public repository to review', name)
+  if ([...names].some((name) => !publicNames.has(name)))
+    console.error('A listed project was renamed, removed or made private. Review the directory.')
+  assert.deepEqual(publicNames, names, 'Review projects.json against the public profile')
+  const urls = new Set(
+    data.flatMap((d) => [d.demo, d.docs, d.extra]).filter((u) => u && new URL(u).origin === root),
+  )
+  for (const url of urls) {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15000) })
+    assert.equal(r.status, 200, url)
+    if (!new URL(url).hash) await r.body?.cancel()
+    else assert.ok((await r.text()).includes('id="' + new URL(url).hash.slice(1) + '"'), url)
+  }
+  console.log('Public inventory and linked GitHub Pages destinations verified.')
+}
