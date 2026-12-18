@@ -94,22 +94,91 @@ for (const event of ['click', 'focusin'])
     if (!themes.hidden && !themes.contains(e.target) && !theme.contains(e.target)) showThemes(false)
   })
 
-// These are short event cues. No pointer tracking, scroll or ambient audio.
-let audio,
-  enabled = false
-try {
-  enabled = localStorage.getItem('pk-sounds') === 'on'
-} catch {}
-function showSound() {
-  sound.setAttribute('aria-pressed', String(enabled))
-  sound.title = enabled ? 'Turn sound off' : 'Turn sound on'
+// An original score in D. Five voices overlap as the harmony changes. Web
+// Audio schedules each gesture in seconds, independently of scroll or frame rate.
+const chords = [
+  [50, 57, 61, 66, 76],
+  [43, 55, 62, 69, 78],
+  [47, 54, 62, 64, 73],
+  [45, 57, 62, 66, 71],
+  [50, 57, 64, 66, 73],
+  [43, 54, 62, 69, 71],
+  [40, 55, 62, 66, 74],
+  [45, 52, 61, 66, 71],
+]
+let player
+function ambient(ctx, output) {
+  let bar = 0
+  let start = ctx.currentTime + 0.04
+  function voice(note, strength, pan, time, attack, duration, detune) {
+    const osc = ctx.createOscillator()
+    const volume = ctx.createGain()
+    const stereo = ctx.createStereoPanner()
+    stereo.pan.value = pan
+    osc.frequency.value = 440 * 2 ** ((note - 69) / 12)
+    osc.detune.value = detune
+    osc.detune.linearRampToValueAtTime(-detune * 0.45, time + duration)
+    const envelope = volume.gain
+    envelope.setValueAtTime(0, time)
+    envelope.linearRampToValueAtTime(strength, time + attack)
+    envelope.linearRampToValueAtTime(strength * 0.74, time + duration * 0.61)
+    envelope.exponentialRampToValueAtTime(0.00002, time + duration)
+    osc.connect(volume).connect(stereo).connect(output)
+    osc.start(time)
+    osc.stop(time + duration + 0.02)
+    osc.onended = () => {
+      osc.disconnect()
+      volume.disconnect()
+      stereo.disconnect()
+    }
+  }
+  function compose() {
+    if (ctx.state !== 'running' && bar) return
+    const now = ctx.currentTime
+    if (start < now - 1) start = now
+    while (start < now + 4) {
+      const length = [10, 12, 11, 13][bar % 4]
+      chords[bar % chords.length].forEach((note, i) => {
+        const time = start + [0, 0.38, 1.24, 2.1, 4.6][i]
+        const strength = [0.02, 0.015, 0.011, 0.007, 0.004][i]
+        const pan = [0, -0.39, 0.43, -0.18, 0.55][i] * (bar % 2 ? -1 : 1)
+        const duration = i === 4 ? 6.9 : length + 5 - 0.7 * i
+        voice(note, strength, pan, time, i === 4 ? 1.2 : 3.2 + 0.36 * i, duration, i % 2 ? -2 : 2)
+        // A quieter octave on the opposite side keeps the bass audible on phones.
+        if (i < 3) voice(note + 12, strength * 0.28, -pan, time + 0.25, 3.8, duration, -3.5)
+      })
+      start += length
+      bar++
+    }
+  }
+  compose()
+  return setInterval(compose, 1600)
 }
-showSound()
+function showSound() {
+  sound.setAttribute('aria-pressed', String(Boolean(player)))
+  sound.title = (player ? 'Mute' : 'Play') + ' ambient music and interface sounds (Alt+Shift+M)'
+}
+function mute(immediate = false) {
+  if (!player) return
+  const { ctx, output, timer, pause } = player
+  player = null
+  showSound()
+  clearInterval(timer)
+  clearTimeout(pause)
+  const close = () => ctx.close().catch(() => {})
+  if (immediate || ctx.state !== 'running') return close()
+  output.gain.setTargetAtTime(0, ctx.currentTime, 0.012)
+  setTimeout(close, 96)
+}
+function resume(ctx) {
+  ctx.resume().catch(() => {
+    if (player?.ctx === ctx) mute(true)
+  })
+}
 function chime(kind = 'button') {
-  if (!enabled || !window.AudioContext) return
+  if (!player || document.hidden) return
+  const { ctx: audio, output } = player
   try {
-    audio ??= new AudioContext({ latencyHint: 'interactive' })
-    if (audio.state === 'suspended') audio.resume().catch(() => {})
     const freqs =
       kind === 'on'
         ? [493.88, 739.99]
@@ -127,7 +196,7 @@ function chime(kind = 'button') {
       amp.gain.setValueAtTime(0, t)
       amp.gain.linearRampToValueAtTime(kind === 'button' ? 0.022 : 0.036, t + 0.006)
       amp.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'button' ? 0.083 : 0.174))
-      osc.connect(amp).connect(audio.destination)
+      osc.connect(amp).connect(output)
       osc.start(t)
       osc.stop(t + 0.2)
       osc.onended = () => {
@@ -136,21 +205,49 @@ function chime(kind = 'button') {
       }
     }
   } catch {
-    enabled = false
-    showSound()
+    mute(true)
   }
 }
 if (!window.AudioContext) sound.hidden = true
 sound.onclick = () => {
-  enabled = !enabled
-  showSound()
-  if (enabled) chime('on')
-  else if (audio) {
-    audio.close().catch(() => {})
-    audio = null
+  if (player) return mute()
+  if (document.hidden || sound.hidden) return
+  try {
+    const ctx = new AudioContext({ latencyHint: 'playback' })
+    const output = ctx.createGain()
+    output.gain.value = 0.82
+    output.connect(ctx.destination)
+    player = { ctx, output }
+    resume(ctx)
+    player.timer = ambient(ctx, output)
+    showSound()
+    chime('on')
+  } catch {
+    mute(true)
   }
-  save('pk-sounds', enabled ? 'on' : 'off')
 }
+document.addEventListener('keydown', (event) => {
+  if (!event.altKey || !event.shiftKey || event.metaKey || event.ctrlKey || event.code !== 'KeyM') return
+  if (event.repeat || event.defaultPrevented || sound.hidden) return
+  event.preventDefault()
+  sound.click()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!player) return
+  const { ctx, output } = player
+  clearTimeout(player.pause)
+  if (document.hidden) {
+    output.gain.setTargetAtTime(0, ctx.currentTime, 0.018)
+    player.pause = setTimeout(() => {
+      if (document.hidden && player?.ctx === ctx) ctx.suspend().catch(() => {})
+    }, 120)
+  } else {
+    resume(ctx)
+    output.gain.setTargetAtTime(0.82, ctx.currentTime, 0.25)
+  }
+})
+// A new document, including a restored history entry, always starts silent.
+addEventListener('pagehide', () => mute(true))
 document.addEventListener('click', (event) => {
   const control = event.target.closest('a,button')
   if (!control || control === sound || control.id === 'device' || !event.isTrusted) return

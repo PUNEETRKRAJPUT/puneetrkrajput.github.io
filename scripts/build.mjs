@@ -22,7 +22,7 @@ const sound = icon('M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4')
 const mute = icon('M3 10v4m4-8v12m5-9v6m4-5 5 5m0-5-5 5')
 const down = icon('M12 4v16M6 14l6 6 6-6', 17)
 const settings = `<div class="settings">
-<button type="button" class="dial" id="sound" aria-label="Interface sounds" aria-pressed="false" title="Turn sound on"><span class="off">${mute}</span><span class="on">${sound}</span></button>
+<button type="button" class="dial" id="sound" aria-label="Ambient music and interface sounds" aria-keyshortcuts="Alt+Shift+M" aria-pressed="false" title="Play ambient music and interface sounds (Alt+Shift+M)"><span class="off">${mute}</span><span class="on">${sound}</span></button>
 <button type="button" class="dial" id="theme" aria-label="Choose appearance" aria-expanded="false" aria-controls="themes" title="Choose appearance">
 <span class="Day">${sun}</span><span class="Night">${moon}</span><span class="Auto">${display}</span></button>
 <div id="themes" role="group" aria-label="Appearance" hidden>${[

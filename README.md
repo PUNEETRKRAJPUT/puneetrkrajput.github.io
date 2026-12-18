@@ -22,7 +22,7 @@ Open [the local home](http://127.0.0.1:4179/). Try a search, reload a filtered U
 
 ## Interactive hardware
 
-The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance and sound controls remember your choices in local storage. Sound is off by default and uses short synthesized tones for actions.
+The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance picker remembers your choice in local storage. Each page opens quietly. Use the waveform button or Alt/Option+Shift+M for original ambient music and short interaction tones. The browser synthesizes stereo chords with overlapping fades. Hidden tabs pause the music. Turning it off releases the audio context. No audio files, microphone access or system volume changes are needed.
 
 For routine edits, use the build command above. To rebuild the optional browser runtime, use the [entry module](scripts/three-entry.mjs) and keep the [Three.js MIT license](assets/vendor/three-LICENSE.txt) alongside the bundle.
 
