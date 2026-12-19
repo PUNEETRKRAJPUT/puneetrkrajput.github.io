@@ -1,10 +1,10 @@
 # Puneet Kumar
 
-[Portfolio](https://puneetrkrajput.github.io/) · [Projects](https://puneetrkrajput.github.io/projects/) · [Learning library](https://puneetrkrajput.github.io/library.html)
+[Portfolio](https://puneetkumar.in/) · [Projects](https://puneetkumar.in/projects/) · [Learning library](https://puneetkumar.in/library.html)
 
 This is the canonical portfolio. The site serves static HTML, local fonts and artwork. The home page progressively loads a local Three.js bundle to render the server. Individual products own their code and deployments. The directory links to those releases, so an update to a game or a tool does not require a second copy here.
 
-[![Portfolio with an interactive illustration of the backend stack](assets/preview.png)](https://puneetrkrajput.github.io/)
+[![Portfolio with an interactive illustration of the backend stack](assets/preview.png)](https://puneetkumar.in/)
 
 ## Update the directory
 
@@ -47,6 +47,6 @@ After opt-in, the browser requests the four-minute [ambient loop](https://www.pi
 
 ## Publishing and recovery
 
-GitHub Pages serves the checked-in site on main. Keep .nojekyll and existing course URLs intact. Product paths such as /afterspan/ and /Redis-Quest/ are independent Pages projects. Preserve their capitalization. Keep the profile README and repository website fields pointed to the live URLs.
+GitHub Pages serves the checked-in site on `main` at [puneetkumar.in](https://puneetkumar.in/). Keep the root `CNAME` set to `puneetkumar.in` and preserve `.nojekyll` and the existing course URLs. The repository name stays `puneetrkrajput.github.io`. Independent Pages projects use paths such as [/afterspan/](https://puneetkumar.in/afterspan/) and [/Redis-Quest/](https://puneetkumar.in/Redis-Quest/). Preserve their capitalization. Keep the profile README and repository website fields pointed to the live URLs.
 
 If a release breaks a route, revert that commit, rerun the checks and push the revert. The generated project artwork is in [scripts/art.mjs](scripts/art.mjs). Inter and IBM Plex Mono ship with [their licenses](fonts). The separation of portfolio, project notes and documentation was inspired by [Piyush Gambhir’s portfolio](https://www.piyushgambhir.com/).

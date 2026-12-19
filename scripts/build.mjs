@@ -9,7 +9,7 @@ function callIcon() {
 }
 const clientVersion = createHash('sha256').update(readFileSync('assets/main.js')).digest('hex').slice(0, 12)
 const entries = JSON.parse(readFileSync('projects.json'))
-const host = 'https://puneetrkrajput.github.io'
+const host = 'https://' + readFileSync('CNAME', 'utf8').trim()
 const git = 'https://github.com/PUNEETRKRAJPUT'
 const email = 'puneetrkrajput@gmail.com'
 const linked = 'https://www.linkedin.com/in/puneet-kumar-173111236/'

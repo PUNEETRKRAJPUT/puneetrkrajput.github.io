@@ -6,8 +6,8 @@
     "category": "Tools",
     "language": "JavaScript",
     "repo": "https://github.com/PUNEETRKRAJPUT/afterspan",
-    "demo": "https://puneetrkrajput.github.io/afterspan/",
-    "docs": "https://puneetrkrajput.github.io/afterspan/docs/",
+    "demo": "https://puneetkumar.in/afterspan/",
+    "docs": "https://puneetkumar.in/afterspan/docs/",
     "fork": false,
     "year": 2026,
     "label": "Event reconciliation",
@@ -27,7 +27,7 @@
         "Open a sample or load your own files in the browser. A missing record is a lead. Check the capture window and delivery lag before concluding that an event was lost. The incident drills let you practice reading logs and choosing a next step."
       ]
     ],
-    "extra": "https://puneetrkrajput.github.io/afterspan/?demo=refunds",
+    "extra": "https://puneetkumar.in/afterspan/?demo=refunds",
     "extraLabel": "Inspect a refund"
   },
   {
@@ -38,7 +38,7 @@
     "language": "TypeScript",
     "repo": "https://github.com/PUNEETRKRAJPUT/Redis-Quest",
     "demo": null,
-    "docs": "https://puneetrkrajput.github.io/Redis-Quest/",
+    "docs": "https://puneetkumar.in/Redis-Quest/",
     "fork": false,
     "year": 2026,
     "label": "Local learning game",
@@ -54,7 +54,7 @@
         "The grader can spot traffic and behavior problems even when the returned value looks right. Explore the 115-command index before starting a local session. The current release candidate targets Apple Silicon Macs."
       ]
     ],
-    "extra": "https://puneetrkrajput.github.io/Redis-Quest/levels.html",
+    "extra": "https://puneetkumar.in/Redis-Quest/levels.html",
     "extraLabel": "Browse all 101 levels"
   },
   {
@@ -64,7 +64,7 @@
     "category": "Systems",
     "language": "JavaScript",
     "repo": "https://github.com/PUNEETRKRAJPUT/inside-the-engine",
-    "demo": "https://puneetrkrajput.github.io/inside-the-engine/",
+    "demo": "https://puneetkumar.in/inside-the-engine/",
     "docs": null,
     "fork": false,
     "year": 2026,
@@ -187,7 +187,7 @@
     "category": "Web",
     "language": "CSS",
     "repo": "https://github.com/PUNEETRKRAJPUT/project",
-    "demo": "https://puneetrkrajput.github.io/project/",
+    "demo": "https://puneetkumar.in/project/",
     "docs": null,
     "fork": false,
     "year": 2023
@@ -355,8 +355,8 @@
     "category": "Portfolio",
     "language": "HTML",
     "repo": "https://github.com/PUNEETRKRAJPUT/puneetrkrajput.github.io",
-    "demo": "https://puneetrkrajput.github.io/",
-    "docs": "https://puneetrkrajput.github.io/backend-zero-to-hero/",
+    "demo": "https://puneetkumar.in/",
+    "docs": "https://puneetkumar.in/backend-zero-to-hero/",
     "fork": false,
     "year": 2026
   },
@@ -379,7 +379,7 @@
     "category": "Portfolio",
     "language": "JavaScript",
     "repo": "https://github.com/PUNEETRKRAJPUT/Puneet-backend-portfolio",
-    "demo": "https://puneetrkrajput.github.io/Puneet-backend-portfolio/",
+    "demo": "https://puneetkumar.in/Puneet-backend-portfolio/",
     "docs": null,
     "fork": false,
     "year": 2025

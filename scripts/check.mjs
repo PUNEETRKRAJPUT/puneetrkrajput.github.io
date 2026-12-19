@@ -9,7 +9,11 @@ for (const d of data) {
   names.add(d.slug.toLowerCase())
   assert.equal(d.repo, 'https://github.com/PUNEETRKRAJPUT/' + d.slug)
   for (const key of ['title', 'summary', 'category', 'language']) assert(d[key].trim())
-  for (const url of [d.demo, d.docs, d.extra].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:')
+  for (const link of [d.demo, d.docs, d.extra].filter(Boolean)) {
+    const url = new URL(link)
+    assert.equal(url.protocol, 'https:')
+    assert.notEqual(url.hostname, 'puneetrkrajput.github.io', link)
+  }
   assert.equal(typeof d.fork, 'boolean')
   if (d.notes) assert.ok(d.stack && d.action && (d.demo || d.docs))
 }
@@ -30,10 +34,15 @@ for (const asset of [
 ]) {
   assert.ok(existsSync('assets/' + asset), asset)
 }
-const root = 'https://puneetrkrajput.github.io'
+const root = 'https://puneetkumar.in'
+assert.equal(read('CNAME').trim(), new URL(root).hostname)
+const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+assert.deepEqual(locations.sort(), [...paths, '/backend-zero-to-hero/'].map((p) => root + p).sort())
 for (const path of paths) {
   const html = read(file(path))
   assert(html.includes('rel="canonical" href="' + root + path + '"'))
+  assert(html.includes('property="og:url" content="' + root + path + '"'))
+  assert(html.includes('property="og:image" content="' + root + '/'))
   assert.equal(html.match(/<h1>/g)?.length, 1)
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
   assert.equal(new Set(ids).size, ids.length)
