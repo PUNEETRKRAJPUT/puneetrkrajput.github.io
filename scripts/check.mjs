@@ -36,6 +36,7 @@ for (const asset of [
 }
 const root = 'https://puneetkumar.in'
 assert.equal(read('CNAME').trim(), new URL(root).hostname)
+assert.equal(read('robots.txt').trim(), 'Sitemap: ' + root + '/sitemap.xml')
 const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 assert.deepEqual(locations.sort(), [...paths, '/backend-zero-to-hero/'].map((p) => root + p).sort())
 for (const path of paths) {

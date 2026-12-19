@@ -225,6 +225,7 @@ page(
   'Backend guides, interactive lessons, incident drills and command references by Puneet Kumar.',
   `<div class="pageheading"><h1>Library<span>.</span></h1><p>Guides, games and references for learning backend engineering.</p></div><section class="shelf" aria-label="Learning resources">${shelf.map(([name, kind, description, url]) => `<a href="${url}"><span class="meta">${esc(kind)}</span><div><h2>${esc(name)}</h2><p>${esc(description)}</p></div>${arrow}</a>`).join('')}</section>`,
 )
+writeFileSync('robots.txt', `Sitemap: ${host}/sitemap.xml\n`)
 writeFileSync(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages, host + '/backend-zero-to-hero/'].map((url) => '<url><loc>' + url + '</loc></url>').join('\n')}\n</urlset>\n`,
