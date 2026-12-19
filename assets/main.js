@@ -94,8 +94,11 @@ for (const event of ['click', 'focusin'])
     if (!themes.hidden && !themes.contains(e.target) && !theme.contains(e.target)) showThemes(false)
   })
 
-// An original score in D. Five voices overlap as the harmony changes. Web
-// Audio schedules each gesture in seconds, independently of scroll or frame rate.
+// Stream the loop used on Piyush Gambhir's portfolio only when sound is enabled.
+const trackUrl = 'https://www.piyushgambhir.com/audio/portfolio-atmosphere.mp3'
+const masterLevel = 0.82
+const trackLevel = 0.16
+// The original score in D remains available when the stream is unreachable.
 const chords = [
   [50, 57, 61, 66, 76],
   [43, 55, 62, 69, 78],
@@ -130,15 +133,16 @@ function remember(value) {
   } catch {}
 }
 // Each document gets a new AudioContext. Carry only the playhead in this tab.
-// Keep one previous cycle to reconstruct tails overlapping the first chord.
 function playhead() {
   try {
     const elapsed = Number(sessionStorage.getItem(positionKey))
-    if (Number.isFinite(elapsed) && elapsed > 0) return elapsed < cycle ? elapsed : cycle + (elapsed % cycle)
+    if (Number.isFinite(elapsed) && elapsed > 0) return elapsed
   } catch {}
   return 0
 }
 function ambient(ctx, output, elapsed) {
+  // Keep one previous cycle to reconstruct tails overlapping the first chord.
+  if (elapsed >= cycle) elapsed = cycle + (elapsed % cycle)
   let bar = 0
   let start = ctx.currentTime + 0.04 - elapsed
   function voice(note, strength, pan, time, attack, duration, detune) {
@@ -197,8 +201,56 @@ function ambient(ctx, output, elapsed) {
   compose()
   return setInterval(compose, 1600)
 }
+function releaseTrack(current) {
+  clearTimeout(current.timeout)
+  const { track } = current
+  if (!track) return
+  current.track = null
+  track.onerror = track.onplaying = track.onwaiting = track.onloadedmetadata = null
+  track.pause()
+  track.removeAttribute('src')
+  track.load()
+}
+function fallback(current) {
+  if (player !== current || current.timer) return
+  const { ctx, output, track } = current
+  current.elapsed = track?.currentTime || current.elapsed
+  current.fallbackStart = ctx.currentTime
+  releaseTrack(current)
+  current.timer = ambient(ctx, output, current.elapsed)
+}
+function watchStream(current) {
+  clearTimeout(current.timeout)
+  current.timeout = setTimeout(() => {
+    if (!document.hidden && !current.blocked) fallback(current)
+  }, 8000)
+}
+function stream(current) {
+  const { ctx, output, elapsed } = current
+  const track = new Audio()
+  current.track = track
+  track.crossOrigin = 'anonymous'
+  track.loop = true
+  const level = ctx.createGain()
+  level.gain.value = 0
+  ctx.createMediaElementSource(track).connect(level).connect(output)
+  track.onloadedmetadata = () => {
+    if (elapsed && track.duration > 0) track.currentTime = elapsed % track.duration
+  }
+  track.onplaying = () => {
+    clearTimeout(current.timeout)
+    // Fade in over the first second. Web Audio also controls gain on mobile.
+    level.gain.setTargetAtTime(trackLevel / masterLevel, ctx.currentTime, 0.28)
+  }
+  track.onwaiting = () => watchStream(current)
+  track.onerror = () => fallback(current)
+  track.src = trackUrl
+}
+function playingSound() {
+  return player?.ctx.state === 'running' && !player.blocked
+}
 function showSound() {
-  const playing = player?.ctx.state === 'running'
+  const playing = playingSound()
   sound.setAttribute('aria-pressed', String(playing))
   sound.title =
     (playing ? 'Mute' : enabled ? 'Resume' : 'Play') + ' ambient music and interface sounds (Alt+Shift+M)'
@@ -207,24 +259,49 @@ function showSound() {
 }
 function mute(immediate = false) {
   if (!player) return
-  const { ctx, output, timer, pause } = player
+  const current = player
+  const { ctx, output, timer, pause } = current
   player = null
   ctx.onstatechange = null
   showSound()
   clearInterval(timer)
   clearTimeout(pause)
-  const close = () => ctx.close().catch(() => {})
+  const close = () => {
+    releaseTrack(current)
+    ctx.close().catch(() => {})
+  }
   if (immediate || ctx.state !== 'running') return close()
   output.gain.setTargetAtTime(0, ctx.currentTime, 0.012)
   setTimeout(close, 96)
 }
-function resume(ctx) {
-  ctx.resume().catch(() => {
-    if (player?.ctx === ctx) mute(true)
-  })
+function resume(current) {
+  const { ctx } = current
+  if (ctx.state !== 'running')
+    ctx.resume().catch(() => {
+      if (player === current) mute(true)
+    })
+  if (current.timer || (ctx.state !== 'running' && !navigator.userActivation?.isActive)) return
+  try {
+    if (!current.track) stream(current)
+    const { track } = current
+    if (!track.paused) return
+    current.blocked = false
+    watchStream(current)
+    track.play().catch((error) => {
+      if (player !== current || current.track !== track || error.name === 'AbortError') return
+      if (error.name === 'NotAllowedError') {
+        clearTimeout(current.timeout)
+        current.blocked = true
+        showSound()
+      } else fallback(current)
+    })
+    showSound()
+  } catch {
+    fallback(current)
+  }
 }
 function chime(kind = 'button') {
-  if (player?.ctx.state !== 'running' || document.hidden) return
+  if (!playingSound() || document.hidden) return
   const { ctx: audio, output } = player
   try {
     const freqs =
@@ -260,20 +337,23 @@ if (!window.AudioContext) sound.hidden = true
 function play(explicit = false) {
   if (!enabled || document.hidden || sound.hidden) return
   if (player) {
-    if (player.ctx.state !== 'running') resume(player.ctx)
+    if (!playingSound()) resume(player)
     return
   }
   try {
     const ctx = new AudioContext({ latencyHint: 'playback' })
     const output = ctx.createGain()
     const elapsed = playhead()
-    output.gain.value = explicit ? 0.82 : 0
-    if (!explicit) output.gain.setTargetAtTime(0.82, ctx.currentTime, 0.08)
+    output.gain.value = explicit ? masterLevel : 0
+    if (!explicit) output.gain.setTargetAtTime(masterLevel, ctx.currentTime, 0.08)
     output.connect(ctx.destination)
     player = { ctx, output, elapsed }
-    ctx.onstatechange = showSound
-    resume(ctx)
-    player.timer = ambient(ctx, output, elapsed)
+    ctx.onstatechange = () => {
+      if (ctx.state === 'running' && !document.hidden && player?.ctx === ctx && !player.blocked)
+        resume(player)
+      showSound()
+    }
+    resume(player)
     showSound()
     if (explicit) chime('on')
   } catch {
@@ -282,7 +362,7 @@ function play(explicit = false) {
 }
 sound.onclick = () => {
   if (document.hidden || sound.hidden) return
-  if (player?.ctx.state === 'running') {
+  if (playingSound()) {
     remember(false)
     return mute()
   }
@@ -299,7 +379,7 @@ document.addEventListener('keydown', (event) => {
 // Avoid handling the sound button twice or accumulating pending resume calls.
 for (const event of ['click', 'keydown']) {
   document.addEventListener(event, (e) => {
-    if (!enabled || player?.ctx.state === 'running' || !e.isTrusted || sound.contains(e.target)) return
+    if (!enabled || playingSound() || !e.isTrusted || sound.contains(e.target)) return
     if (e.repeat || e.altKey || e.metaKey || e.ctrlKey || e.key === 'Escape') return
     play()
   })
@@ -311,17 +391,23 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     output.gain.setTargetAtTime(0, ctx.currentTime, 0.018)
     player.pause = setTimeout(() => {
-      if (document.hidden && player?.ctx === ctx) ctx.suspend().catch(() => {})
+      if (document.hidden && player?.ctx === ctx) {
+        player.track?.pause()
+        ctx.suspend().catch(() => {})
+      }
     }, 120)
   } else {
-    resume(ctx)
-    output.gain.setTargetAtTime(0.82, ctx.currentTime, 0.25)
+    resume(player)
+    output.gain.setTargetAtTime(masterLevel, ctx.currentTime, 0.25)
   }
 })
 addEventListener('pagehide', () => {
   if (player && enabled) {
     try {
-      sessionStorage.setItem(positionKey, String(player.elapsed + player.ctx.currentTime))
+      const time = player.timer
+        ? player.elapsed + player.ctx.currentTime - player.fallbackStart
+        : player.track?.currentTime || player.elapsed
+      sessionStorage.setItem(positionKey, String(time))
     } catch {}
   }
   mute(true)

@@ -28,7 +28,7 @@ Replace `assets/Puneet-Kumar-Resume.pdf` with the reviewed one-page public résu
 
 ## Interactive hardware
 
-The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance picker remembers your choice in local storage. New visitors start with sound off. Use the waveform button or Alt/Option+Shift+M for original ambient music and short interaction tones. The eight portfolio pages remember the choice and the current tab’s place in the score. If the browser blocks playback, the next tap or keypress resumes it. Muting clears the saved position. If storage is disabled, use the sound control on each page. The browser synthesizes stereo chords with overlapping fades. Hidden tabs pause the music. Turning it off releases the audio context. No audio files, microphone access or system volume changes are needed.
+The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance picker remembers your choice in local storage.
 
 For routine edits, use the build command above. To rebuild the optional browser runtime, use the [entry module](scripts/three-entry.mjs) and keep the [Three.js MIT license](assets/vendor/three-LICENSE.txt) alongside the bundle.
 
@@ -38,6 +38,12 @@ npm install --prefix "$tmp" --ignore-scripts --no-audit --no-fund three@0.187.0 
 NODE_PATH="$tmp/node_modules" "$tmp/node_modules/.bin/esbuild" scripts/three-entry.mjs --bundle --format=esm --minify --legal-comments=inline --outfile=assets/vendor/three.js
 cp "$tmp/node_modules/three/LICENSE" assets/vendor/three-LICENSE.txt
 ```
+
+## Sound
+
+Sound starts off. The waveform button or Alt/Option+Shift+M turns on music and short interaction tones. The eight portfolio pages remember the choice and the current tab’s playback position. If a browser blocks playback, a tap or keypress resumes it. Muting clears the saved position. With storage disabled, use the control on each page.
+
+After opt-in, the browser requests the four-minute [ambient loop](https://www.piyushgambhir.com/audio/portfolio-atmosphere.mp3) directly from [Piyush Gambhir’s portfolio](https://www.piyushgambhir.com/). The recording is externally hosted and is not distributed in this repository. The player fades in to 16% volume and pauses in hidden tabs. If playback fails or stalls for eight seconds, the browser plays the original synthesized score for that page instead. Muting releases the stream and audio context.
 
 ## Publishing and recovery
 

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { hardware, cover } from './art.mjs'
 import { download, skills, work, experience } from './career.mjs'
@@ -6,6 +7,7 @@ const contactPhone = `<a class="mail phone" href="tel:${phone.replaceAll(' ', ''
 function callIcon() {
   return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 2.5a16 16 0 0 0 5 5L16 13l5 2v3c0 2-1 3-3 3C10 20 4 14 3 6c0-2 1-3 3-3Z"/></svg>'
 }
+const clientVersion = createHash('sha256').update(readFileSync('assets/main.js')).digest('hex').slice(0, 12)
 const entries = JSON.parse(readFileSync('projects.json'))
 const host = 'https://puneetrkrajput.github.io'
 const git = 'https://github.com/PUNEETRKRAJPUT'
@@ -72,7 +74,7 @@ function page(path, title, description, body) {
   root.dataset.scheme=root.dataset.mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode
 })()
 </script>
-<link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/experience.css"><link rel="stylesheet" href="/assets/career.css"><script src="/assets/main.js" defer></script></head>
+<link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/experience.css"><link rel="stylesheet" href="/assets/career.css"><script src="/assets/main.js?v=${clientVersion}" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="/" aria-label="Puneet Kumar home"><img alt="" src="/assets/icon.svg" width="34" height="34">Puneet Kumar</a>
