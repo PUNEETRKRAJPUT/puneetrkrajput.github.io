@@ -1,5 +1,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { hardware, cover } from './art.mjs'
+import { download, skills, work, experience } from './career.mjs'
+const phone = '+91 8171171008'
+const contactPhone = `<a class="mail phone" href="tel:${phone.replaceAll(' ', '')}">${phone.slice(0, 9)} ${phone.slice(9)} ${callIcon()}</a>`
+function callIcon() {
+  return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 2.5a16 16 0 0 0 5 5L16 13l5 2v3c0 2-1 3-3 3C10 20 4 14 3 6c0-2 1-3 3-3Z"/></svg>'
+}
 const entries = JSON.parse(readFileSync('projects.json'))
 const host = 'https://puneetrkrajput.github.io'
 const git = 'https://github.com/PUNEETRKRAJPUT'
@@ -45,6 +51,7 @@ function page(path, title, description, body) {
     ['/projects/', 'Projects'],
     ['/library.html', 'Library'],
     ['/#experience', 'Experience'],
+    ['/#skills', 'Skills'],
   ]
     .map(([url, label]) => `<a ${url === active ? 'aria-current="page"' : ''} href="${url}">${label}</a>`)
     .join('')
@@ -53,7 +60,7 @@ function page(path, title, description, body) {
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}"><link rel="icon" href="/assets/icon.svg">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
-<meta property="og:image" content="${host}${path === '/projects/afterspan/' ? '/afterspan/preview.png' : '/assets/preview.png'}">
+<meta property="og:image" content="${host}${path === '/projects/afterspan/' ? '/afterspan/workbench.png' : '/assets/preview.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -65,7 +72,7 @@ function page(path, title, description, body) {
   root.dataset.scheme=root.dataset.mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode
 })()
 </script>
-<link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/experience.css"><script src="/assets/main.js" defer></script></head>
+<link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/experience.css"><link rel="stylesheet" href="/assets/career.css"><script src="/assets/main.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="/" aria-label="Puneet Kumar home"><img alt="" src="/assets/icon.svg" width="34" height="34">Puneet Kumar</a>
@@ -76,8 +83,8 @@ ${settings}
 </div><div class="reading" aria-hidden="true"></div></header>
 <main id="main" class="wrap">${body}</main>
 <footer id="contact"><div class="wrap">
-<div class="row"><h2>Let’s talk<span>.</span></h2><a class="mail" href="mailto:${email}">${email} ${ext}</a></div>
-<div class="foot row"><span>© 2026 Puneet Kumar · Gurugram, India</span><div><a href="${git}">GitHub ${ext}</a><a href="${linked}">LinkedIn ${ext}</a><a href="mailto:${email}?subject=R%C3%A9sum%C3%A9%20request">Request résumé ${ext}</a><a class="top-link" href="#main">Back to top ${down}</a></div></div>
+<div class="row"><h2>Let’s talk<span>.</span></h2><div class="contact-lines"><a class="mail" href="mailto:${email}">${email} ${ext}</a>${path === '/' ? contactPhone : ''}</div></div>
+<div class="foot row"><span>© 2026 Puneet Kumar · Gurugram, India</span><div><a href="${git}">GitHub ${ext}</a><a href="${linked}">LinkedIn ${ext}</a>${download()}<a class="top-link" href="#main">Back to top ${down}</a></div></div>
 </div></footer></body></html>`
   pages.push(url)
   mkdirSync('.' + dest.slice(0, dest.lastIndexOf('/')) + '/', { recursive: true })
@@ -96,12 +103,12 @@ for (let i = 0; i < 5; i++) writeFileSync(`assets/cover${i}.svg`, cover(i))
 page(
   '/',
   'Puneet Kumar · Backend Engineer',
-  'Backend engineer at Spyne in Gurugram. Explore my open-source tools, interactive learning projects and work on event-driven systems and production AI.',
+  'Backend engineer building event-driven systems and voice AI with TypeScript, Node.js and AWS. Explore my work, open-source projects and résumé.',
   `<section class="hero" id="journey" aria-label="Introduction and request path">
 <div class="intro">
 <h1>Puneet<br>Kumar<span>.</span></h1>
-<p>I’m a backend engineer at <strong><a href="#work">Spyne</a></strong>. I build event-driven systems, AI workflows and tools for learning how software works.</p>
-<div class="actions"><a class="pill dark" href="/projects/">View projects ${arrow}</a><a class="pill light" href="${git}">${gitIcon} GitHub ${ext}</a></div>
+<p>I’m a <strong><a href="#work">backend engineer</a></strong> building voice AI and event-driven systems with TypeScript, Node.js and AWS. My customer data pipeline processed over 2.6 million events.</p>
+<div class="actions"><a class="pill dark" href="/projects/">View projects ${arrow}</a><a class="pill light" href="${git}">${gitIcon} GitHub ${ext}</a>${download('Résumé', 'hero-download')}</div>
 <a href="#request" class="follow">${down} Follow an order</a>
 </div>
 <div class="machine">
@@ -129,17 +136,9 @@ page(
 <section id="code" class="section">
 <div class="row head"><h2>Selected projects</h2>${all}</div>${cards}
 </section>
-<section id="work" class="section two"><div><h2>At work</h2><p class="note">Production systems at Spyne</p></div>
-<div class="cases">
-<article><div class="metric">9h <span>→</span> 1h</div><div class="runtime chart" aria-hidden="true"><div><span>Before</span><i></i><span>9h</span></div><div><span>After</span><i></i><span>1h</span></div></div><h3>Automotive image processing</h3><p>During my assignment at Spyne through Antino, I worked on image scoring and asynchronous processing for over 50,000 vehicles a day. We cut the pipeline’s runtime from nine hours to one.</p></article>
-<article><div class="metric">300<span>+</span></div><div class="samples chart" aria-hidden="true"><svg viewBox="0 0 600 115" width="600" height="115"><defs><pattern id="tests" width="20" height="11.5" patternUnits="userSpaceOnUse"><rect x="2" y="1.75" width="16" height="8" rx="2" fill="currentColor"/></pattern></defs><rect width="600" height="115" fill="url(#tests)"/></svg></div><h3>Testing AI agents</h3><p>I built an evaluation suite with more than 300 scenarios to catch regressions in AI workflows. For dealership review replies, the agent drafts a response and a person approves it before it goes out.</p></article></div>
-</section>
-<section id="experience" class="section two"><div><h2>Experience</h2></div><div class="history">
-<div class="job"><div class="row"><h3>Spyne</h3><span>Jan 2026 – Present</span></div><p>Software Development Engineer I · Backend</p></div>
-<div class="job"><div class="row"><h3>Antino</h3><span>Feb 2024 – Dec 2025</span></div><p>Trainee, then Associate Software Developer</p></div>
-<div class="job"><div class="row"><h3>GLA University</h3><span>2020 – 2024</span></div><p>B.Tech in Computer Science and Engineering</p></div>
-<div class="job"><h3>Toolkit</h3><p>TypeScript, Node.js, NestJS, PostgreSQL, MongoDB, Redis, Kafka, AWS, Docker, Jest and Braintrust.</p></div>
-</div></section>
+${work}
+${experience}
+${skills}
 <section class="section two" id="reading-list"><div><h2>Learning library</h2><p class="note">Guides and hands-on practice</p></div>
 <div><div class="bookmarks" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div><h3>Backend Zero to Hero</h3><p>Work through 130 interview questions in English and Hinglish. Start with the basics, then follow the diagrams into production systems.</p><div class="actions"><a href="/backend-zero-to-hero/" class="pill light">${book} Open guide</a><a href="/library.html" class="more">Browse library ${arrow}</a></div></div></section>`,
 )

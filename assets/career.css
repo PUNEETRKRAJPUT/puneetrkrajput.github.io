@@ -1,0 +1,544 @@
+/* Contact actions and a direct download on every page. */
+.contact-lines {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+}
+.contact-lines a {
+  padding-block: 4px;
+}
+.phone {
+  font-variant-numeric: tabular-nums;
+}
+.phone svg {
+  width: 20px;
+  height: 20px;
+}
+.resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 530;
+}
+.resume svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+.resume:hover svg {
+  transform: translateY(2px);
+}
+.hero-download {
+  font-size: 0.96rem;
+  padding: 12px 8px;
+}
+.hero-download:hover {
+  color: var(--accent);
+}
+#experience .resume {
+  margin: 22px 0 0;
+}
+#experience .resume svg {
+  width: 18px;
+}
+@media (min-width: 781px) and (max-width: 870px) {
+  .nav {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 0.95rem;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .settings .dial {
+    width: 36px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .nav .contact {
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1070px) {
+  .intro .actions {
+    gap: 8px;
+  }
+  .intro .pill {
+    padding-inline: 13px;
+    gap: 7px;
+    font-size: 0.86rem;
+    height: 45px;
+  }
+  .intro .hero-download {
+    font-size: 0.86rem;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 490px) {
+  .intro .actions {
+    gap: 8px;
+  }
+  .intro .hero-download {
+    font-size: 0.89rem;
+    padding-inline: 4px;
+  }
+  .intro .pill:not(.contact) {
+    font-size: 0.86rem;
+    padding-inline: 14px;
+    gap: 7px;
+    height: 44px;
+  }
+  .intro .actions .pill.light svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .intro .actions {
+    gap: 6px;
+  }
+  .intro .pill:not(.contact) {
+    padding-inline: 11px;
+  }
+  .intro .hero-download {
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+}
+@media (max-width: 349px) {
+  .intro .actions .pill.light svg:first-child {
+    display: none;
+  }
+  .intro .actions .pill.dark svg {
+    display: none;
+  }
+}
+@media (min-width: 781px) and (max-width: 970px) {
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Four case studies with evidence from the same source as the résumé. */
+.eyeline {
+  font: 0.76rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--accent);
+  margin: 0 0 13px;
+}
+#work .cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(40px, 7vw, 108px);
+}
+#work .cases article {
+  border-top: 1px solid var(--line);
+  padding: 34px 0 46px;
+}
+#work .cases article:nth-last-child(-n + 2) {
+  padding-bottom: 0;
+}
+#work .cases article .metric {
+  font-size: clamp(3.6rem, 6.2vw, 5rem);
+  font-weight: 530;
+  letter-spacing: -0.048em;
+  margin: 15px 0 0;
+}
+.cases p {
+  margin-top: 10px;
+  font-size: clamp(1rem, 1.24vw, 1.085rem);
+  max-width: 57ch;
+}
+#work .chart {
+  display: flex;
+  align-items: center;
+  margin: 22px 0 25px;
+  height: auto;
+  aspect-ratio: 500/88;
+  max-width: 100%;
+}
+#work .chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.profile-flow text {
+  font-family: var(--mono);
+}
+.tracks {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+.event-beads {
+  color: var(--hot);
+}
+#work .runtime {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+.runtime i {
+  height: clamp(14px, 1.5vw, 22px);
+}
+.footprint {
+  gap: 5px;
+}
+.footprint i {
+  flex: 1;
+  height: 80%;
+  background: var(--ink);
+  border-radius: 6px;
+  position: relative;
+}
+.footprint i:nth-child(n + 5) {
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, var(--hot) 4px 6px);
+}
+.evaluation-map,
+.profile-flow,
+.footprint {
+  clip-path: inset(0 calc((1 - var(--progress, 1)) * 100%) 0 0);
+}
+@media (max-width: 780px) {
+  #work .cases {
+    grid-template-columns: 1fr;
+  }
+  #work .cases article,
+  #work .cases article:nth-last-child(2) {
+    padding: 28px 0 35px;
+  }
+  #work .chart {
+    max-width: 475px;
+  }
+  #work .cases h3 {
+    font-size: 1.33rem;
+  }
+  .footprint {
+    gap: 4px;
+  }
+  .footprint i {
+    border-radius: 4px;
+  }
+}
+
+/* Employment is the primary timeline. Client projects stay under the employer. */
+#experience .history {
+  isolation: isolate;
+  position: relative;
+  min-width: 0;
+}
+#experience .job {
+  padding-left: 37px;
+  margin: 0;
+  border: 0;
+  position: relative;
+}
+#experience .job + .job {
+  padding-top: 0;
+}
+#experience .job:not(:last-child) {
+  padding-bottom: 45px;
+}
+#experience .job:not(:last-child)::after {
+  position: absolute;
+  content: '';
+  top: 14px;
+  left: 7px;
+  bottom: -14px;
+  width: 1px;
+  background: var(--line);
+  z-index: -1;
+}
+#experience .job:before {
+  top: 0.5rem;
+  left: 1px;
+  background: var(--paper);
+  border: 2px solid var(--muted);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+#experience .current::before {
+  background: var(--hot);
+  border-color: var(--hot);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 5px color-mix(in srgb, var(--hot) 45%, transparent);
+}
+.job .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.job .row span {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+#experience .job-title {
+  color: var(--ink);
+  font-size: 1rem;
+  margin-top: 7px;
+  font-weight: 530;
+}
+#experience .prior-role {
+  font-size: 0.94rem;
+  margin-top: 3px;
+}
+.job ul {
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+  margin: 16px 0 0;
+}
+.job li {
+  position: relative;
+  margin: 11px 0 0;
+  padding-left: 17px;
+  text-wrap: pretty;
+  line-height: 1.58;
+}
+.job li:before {
+  content: '';
+  position: absolute;
+  top: 0.66em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+.role-detail summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  margin-top: 7px;
+  border-radius: 8px;
+  list-style: none;
+}
+.role-detail summary::-webkit-details-marker {
+  display: none;
+}
+.role-detail summary span {
+  font:
+    550 0.93rem/1.4 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.014em;
+  color: var(--accent);
+}
+.role-detail summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.role-detail summary i {
+  width: 13px;
+  height: 13px;
+  position: relative;
+  flex: none;
+}
+.role-detail summary i:before,
+.role-detail summary i:after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1.5px;
+  background: var(--accent);
+}
+.role-detail summary i:after {
+  transform: rotate(90deg);
+  transition: transform 0.24s;
+}
+.role-detail[open] summary i:after {
+  transform: rotate(0);
+}
+.role-detail:not([open]) .less-label,
+.role-detail[open] .more-label {
+  display: none;
+}
+.role-detail ul {
+  margin: 0;
+}
+.role-detail li:first-child {
+  margin-top: 4px;
+}
+.client {
+  padding: 16px 0 0;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+.client h4 {
+  margin: 0;
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 570;
+  font-size: 1.05rem;
+}
+#experience .client p {
+  margin: 6px 0 0;
+  font-size: 0.97rem;
+}
+#experience .awards {
+  width: fit-content;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 16px;
+  padding: 7px 13px;
+  border-left: 2px solid var(--hot);
+  background: var(--panel);
+}
+@media (max-width: 780px) {
+  #experience > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  #experience .resume {
+    margin: 0;
+    font-size: 0.88rem;
+    padding-inline: 13px;
+    height: 43px;
+  }
+  #experience .job {
+    padding-left: 29px;
+  }
+  .job .row {
+    gap: 6px;
+  }
+  .job .row span {
+    font-size: 0.76rem;
+  }
+  .job li {
+    font-size: 0.967rem;
+  }
+}
+@media (max-width: 520px) {
+  .job .row span {
+    order: -1;
+  }
+}
+
+/* Static skill badges make every keyword available to find on page and print. */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.skill-group {
+  min-width: 0;
+  padding: clamp(18px, 1.7vw, 24px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 65%, var(--paper));
+}
+.skill-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.035rem;
+  font-weight: 610;
+  letter-spacing: -0.022em;
+  line-height: 1.35;
+}
+.skill-group h3:before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--hot);
+}
+.skill-group ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0;
+  margin: 17px 0 0;
+}
+.skill-group li {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 9px;
+  font-size: 0.81rem;
+  font-weight: 460;
+  line-height: 1.36;
+  color: var(--ink);
+  max-width: 100%;
+  letter-spacing: -0.004em;
+}
+.skill-group li span {
+  overflow-wrap: anywhere;
+}
+.skill-group li svg {
+  flex: none;
+  opacity: 0.86;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-group,
+  .skill-group li,
+  .skill-group li svg {
+    transition:
+      transform 0.22s cubic-bezier(0.21, 0.7, 0.17, 1),
+      border-color 0.22s,
+      color 0.22s;
+  }
+  .skill-group:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--muted) 50%, var(--line));
+  }
+  .skill-group li:hover svg {
+    color: var(--accent);
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 1080px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skill-group:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 710px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .skill-group {
+    padding: 18px;
+  }
+  .skill-group ul {
+    gap: 6px;
+    margin-top: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .role-detail[open] > div {
+    animation: role-in 0.28s ease-out;
+  }
+  @keyframes role-in {
+    from {
+      opacity: 0.15;
+      transform: translateY(-5px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-detail summary i:after,
+  .resume svg {
+    transition: none;
+  }
+}

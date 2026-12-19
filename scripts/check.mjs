@@ -20,7 +20,14 @@ const paths = [
   ...data.filter((d) => d.notes).map((d) => '/projects/' + d.slug.toLowerCase() + '/'),
 ]
 const file = (path) => '.' + path + (path.endsWith('/') ? 'index.html' : '')
-for (const asset of ['machine.js', 'vendor/three.js', 'vendor/three-LICENSE.txt']) {
+for (const asset of [
+  'machine.js',
+  'vendor/three.js',
+  'vendor/three-LICENSE.txt',
+  'vendor/skill-icons-LICENSE.txt',
+  'Puneet-Kumar-Resume.pdf',
+  'career.css',
+]) {
   assert.ok(existsSync('assets/' + asset), asset)
 }
 const root = 'https://puneetrkrajput.github.io'
@@ -31,8 +38,19 @@ for (const path of paths) {
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
   assert.equal(new Set(ids).size, ids.length)
   for (const control of ['theme', 'sound']) assert.ok(ids.includes(control), path + ' ' + control)
-  if (path === '/')
-    for (const section of ['device', 'ingress', 'queue', 'storage']) assert.ok(ids.includes(section), section)
+  assert.equal(html.match(/download="Puneet-Kumar-Resume.pdf"/g)?.length, path === '/' ? 3 : 1)
+  assert.equal(html.match(/href="tel:\+\d{12}"/g)?.length ?? 0, path === '/' ? 1 : 0)
+  if (path === '/') {
+    for (const section of ['device', 'ingress', 'queue', 'storage', 'work', 'experience', 'skills'])
+      assert.ok(ids.includes(section), section)
+    assert.equal(html.match(/class="skill-group"/g)?.length, 9)
+    assert.equal(html.match(/class="role-detail"/g)?.length, 2)
+    assert(!html.split('<div class="intro">')[1].split('<div class="machine">')[0].includes('Spyne'))
+    const skills = html.split('<section id="skills"')[1].split('</section>')[0]
+    assert(!/<span>(?:Go|Gin|Golang|C|C\+\+|Redux|React Query)<\/span>/.test(skills))
+    for (const name of ['Next.js', 'React.js', 'TypeScript', 'LiveKit', 'Vapi', 'HTML5', 'CSS3'])
+      assert(skills.includes('>' + name + '<'))
+  }
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(href, root + path)
     if (url.origin !== root) continue

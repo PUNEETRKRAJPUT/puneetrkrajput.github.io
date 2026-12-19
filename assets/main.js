@@ -106,25 +106,68 @@ const chords = [
   [40, 55, 62, 66, 74],
   [45, 52, 61, 66, 71],
 ]
-let player
-function ambient(ctx, output) {
+const soundKey = 'pk-ambient'
+const positionKey = 'pk-ambient-time'
+const lengths = [10, 12, 11, 13]
+const cycle = chords.reduce((total, _, i) => total + lengths[i % lengths.length], 0)
+let player,
+  enabled = false
+function readPreference() {
+  try {
+    enabled = localStorage.getItem(soundKey) === 'on'
+  } catch {
+    try {
+      enabled = sessionStorage.getItem(soundKey) === 'on'
+    } catch {}
+  }
+}
+function remember(value) {
+  enabled = value
+  save(soundKey, value ? 'on' : 'off')
+  try {
+    sessionStorage.setItem(soundKey, value ? 'on' : 'off')
+    if (!value) sessionStorage.removeItem(positionKey)
+  } catch {}
+}
+// Each document gets a new AudioContext. Carry only the playhead in this tab.
+// Keep one previous cycle to reconstruct tails overlapping the first chord.
+function playhead() {
+  try {
+    const elapsed = Number(sessionStorage.getItem(positionKey))
+    if (Number.isFinite(elapsed) && elapsed > 0) return elapsed < cycle ? elapsed : cycle + (elapsed % cycle)
+  } catch {}
+  return 0
+}
+function ambient(ctx, output, elapsed) {
   let bar = 0
-  let start = ctx.currentTime + 0.04
+  let start = ctx.currentTime + 0.04 - elapsed
   function voice(note, strength, pan, time, attack, duration, detune) {
+    const onset = Math.max(time, ctx.currentTime)
+    const age = onset - time
+    if (age >= duration) return
     const osc = ctx.createOscillator()
     const volume = ctx.createGain()
     const stereo = ctx.createStereoPanner()
     stereo.pan.value = pan
     osc.frequency.value = 440 * 2 ** ((note - 69) / 12)
-    osc.detune.value = detune
+    osc.detune.setValueAtTime(detune * (1 - (1.45 * age) / duration), onset)
     osc.detune.linearRampToValueAtTime(-detune * 0.45, time + duration)
     const envelope = volume.gain
-    envelope.setValueAtTime(0, time)
-    envelope.linearRampToValueAtTime(strength, time + attack)
-    envelope.linearRampToValueAtTime(strength * 0.74, time + duration * 0.61)
+    const release = duration * 0.61
+    const sustain = strength * 0.74
+    // Resume in the current attack, decay or release segment after navigation.
+    const level =
+      age < attack
+        ? (strength * age) / attack
+        : age < release
+          ? strength + ((sustain - strength) * (age - attack)) / (release - attack)
+          : sustain * (0.00002 / sustain) ** ((age - release) / (duration - release))
+    envelope.setValueAtTime(level, onset)
+    if (age < attack) envelope.linearRampToValueAtTime(strength, time + attack)
+    if (age < release) envelope.linearRampToValueAtTime(sustain, time + release)
     envelope.exponentialRampToValueAtTime(0.00002, time + duration)
     osc.connect(volume).connect(stereo).connect(output)
-    osc.start(time)
+    osc.start(onset)
     osc.stop(time + duration + 0.02)
     osc.onended = () => {
       osc.disconnect()
@@ -135,9 +178,9 @@ function ambient(ctx, output) {
   function compose() {
     if (ctx.state !== 'running' && bar) return
     const now = ctx.currentTime
-    if (start < now - 1) start = now
+    if (bar && start < now - 1) start = now
     while (start < now + 4) {
-      const length = [10, 12, 11, 13][bar % 4]
+      const length = lengths[bar % lengths.length]
       chords[bar % chords.length].forEach((note, i) => {
         const time = start + [0, 0.38, 1.24, 2.1, 4.6][i]
         const strength = [0.02, 0.015, 0.011, 0.007, 0.004][i]
@@ -155,13 +198,18 @@ function ambient(ctx, output) {
   return setInterval(compose, 1600)
 }
 function showSound() {
-  sound.setAttribute('aria-pressed', String(Boolean(player)))
-  sound.title = (player ? 'Mute' : 'Play') + ' ambient music and interface sounds (Alt+Shift+M)'
+  const playing = player?.ctx.state === 'running'
+  sound.setAttribute('aria-pressed', String(playing))
+  sound.title =
+    (playing ? 'Mute' : enabled ? 'Resume' : 'Play') + ' ambient music and interface sounds (Alt+Shift+M)'
+  if (enabled && !playing) sound.setAttribute('aria-description', 'Waiting for interaction to resume sound.')
+  else sound.removeAttribute('aria-description')
 }
 function mute(immediate = false) {
   if (!player) return
   const { ctx, output, timer, pause } = player
   player = null
+  ctx.onstatechange = null
   showSound()
   clearInterval(timer)
   clearTimeout(pause)
@@ -176,7 +224,7 @@ function resume(ctx) {
   })
 }
 function chime(kind = 'button') {
-  if (!player || document.hidden) return
+  if (player?.ctx.state !== 'running' || document.hidden) return
   const { ctx: audio, output } = player
   try {
     const freqs =
@@ -209,22 +257,37 @@ function chime(kind = 'button') {
   }
 }
 if (!window.AudioContext) sound.hidden = true
-sound.onclick = () => {
-  if (player) return mute()
-  if (document.hidden || sound.hidden) return
+function play(explicit = false) {
+  if (!enabled || document.hidden || sound.hidden) return
+  if (player) {
+    if (player.ctx.state !== 'running') resume(player.ctx)
+    return
+  }
   try {
     const ctx = new AudioContext({ latencyHint: 'playback' })
     const output = ctx.createGain()
-    output.gain.value = 0.82
+    const elapsed = playhead()
+    output.gain.value = explicit ? 0.82 : 0
+    if (!explicit) output.gain.setTargetAtTime(0.82, ctx.currentTime, 0.08)
     output.connect(ctx.destination)
-    player = { ctx, output }
+    player = { ctx, output, elapsed }
+    ctx.onstatechange = showSound
     resume(ctx)
-    player.timer = ambient(ctx, output)
+    player.timer = ambient(ctx, output, elapsed)
     showSound()
-    chime('on')
+    if (explicit) chime('on')
   } catch {
     mute(true)
   }
+}
+sound.onclick = () => {
+  if (document.hidden || sound.hidden) return
+  if (player?.ctx.state === 'running') {
+    remember(false)
+    return mute()
+  }
+  remember(true)
+  play(true)
 }
 document.addEventListener('keydown', (event) => {
   if (!event.altKey || !event.shiftKey || event.metaKey || event.ctrlKey || event.code !== 'KeyM') return
@@ -232,8 +295,17 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault()
   sound.click()
 })
+// Some browsers keep an opted-in context suspended until the next gesture.
+// Avoid handling the sound button twice or accumulating pending resume calls.
+for (const event of ['click', 'keydown']) {
+  document.addEventListener(event, (e) => {
+    if (!enabled || player?.ctx.state === 'running' || !e.isTrusted || sound.contains(e.target)) return
+    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey || e.key === 'Escape') return
+    play()
+  })
+}
 document.addEventListener('visibilitychange', () => {
-  if (!player) return
+  if (!player) return play()
   const { ctx, output } = player
   clearTimeout(player.pause)
   if (document.hidden) {
@@ -246,8 +318,30 @@ document.addEventListener('visibilitychange', () => {
     output.gain.setTargetAtTime(0.82, ctx.currentTime, 0.25)
   }
 })
-// A new document, including a restored history entry, always starts silent.
-addEventListener('pagehide', () => mute(true))
+addEventListener('pagehide', () => {
+  if (player && enabled) {
+    try {
+      sessionStorage.setItem(positionKey, String(player.elapsed + player.ctx.currentTime))
+    } catch {}
+  }
+  mute(true)
+})
+addEventListener('pageshow', () => {
+  readPreference()
+  showSound()
+  play()
+})
+addEventListener('storage', (e) => {
+  if (e.key !== soundKey && e.key !== null) return
+  readPreference()
+  if (!enabled) {
+    try {
+      sessionStorage.removeItem(positionKey)
+    } catch {}
+    mute()
+  }
+  showSound()
+})
 document.addEventListener('click', (event) => {
   const control = event.target.closest('a,button')
   if (!control || control === sound || control.id === 'device' || !event.isTrusted) return
@@ -507,6 +601,7 @@ const jobs = [...document.querySelectorAll('.history .job')]
 const cards = [...document.querySelectorAll('.cover,.chart,.bookmarks')]
 const machine = device?.parentElement
 const experienceLink = document.querySelector('nav [href="/#experience"]')
+const skillsLink = document.querySelector('nav [href="/#skills"]')
 const clamp = (n) => Math.max(0, Math.min(n, 1))
 function schedule() {
   if (!viewRequest) viewRequest = requestAnimationFrame(paintFrame)
@@ -539,6 +634,7 @@ function paintFrame() {
     return Math.abs(b.top + b.height * 0.5 - h * 0.49)
   })
   const exp = $('experience')?.getBoundingClientRect()
+  const skillArea = $('skills')?.getBoundingClientRect()
   const rects = cards.map((el) => el.getBoundingClientRect())
   root.style.setProperty('--read', String(max > 0 ? clamp(scrollY / max) : 0))
   if (centers.length) {
@@ -553,6 +649,10 @@ function paintFrame() {
       job.classList.toggle('current', i === jobCenters.indexOf(Math.min(...jobCenters))),
     )
     experienceLink?.classList.toggle('current', exp && exp.top < h * 0.5 && exp.bottom > h * 0.5)
+    skillsLink?.classList.toggle(
+      'current',
+      skillArea && skillArea.top < h * 0.5 && skillArea.bottom > h * 0.5,
+    )
     if (machineBox.top < h && machineBox.bottom > 0) {
       pointerX = reduced.matches ? 0 : pointerX + (aimX - pointerX) * 0.17
       pointerY = reduced.matches ? 0 : pointerY + (aimY - pointerY) * 0.17
@@ -608,6 +708,7 @@ if (device) {
 }
 addEventListener('scroll', schedule, { passive: true })
 addEventListener('resize', schedule)
+document.querySelectorAll('.role-detail').forEach((detail) => detail.addEventListener('toggle', schedule))
 addEventListener('pageshow', schedule)
 reduced.addEventListener('change', schedule)
 document.fonts.ready.then(schedule)
@@ -621,7 +722,9 @@ if ('IntersectionObserver' in window) {
         if (!isIntersecting) continue
         enter.unobserve(target)
         if (reduced.matches || target.getBoundingClientRect().top < innerHeight * 0.38) continue
-        const i = target.classList.contains('card') ? [...target.parentElement.children].indexOf(target) : 0
+        const i = target.matches('.card,.skill-group')
+          ? [...target.parentElement.children].indexOf(target) % 3
+          : 0
         target.animate(
           [
             { transform: 'translateY(23px)', opacity: 0.9 },
@@ -635,7 +738,7 @@ if ('IntersectionObserver' in window) {
   )
   document
     .querySelectorAll(
-      '.card,.cases article,.job,.entry,.shelf a,.case article,.stage,.head,.pageheading,footer .row',
+      '.card,.cases article,.job,.skill-group,.entry,.shelf a,.case article,.stage,.head,.pageheading,footer .row',
     )
     .forEach((item) => enter.observe(item))
 }

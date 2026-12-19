@@ -20,9 +20,15 @@ python3 -m http.server 4179 --bind 127.0.0.1
 
 Open [the local home](http://127.0.0.1:4179/). Try a search, reload a filtered URL, navigate using the keyboard and test a narrow screen. Run `node scripts/check.mjs` alone for offline validation. The public check compares the directory with GitHub’s public repository list and checks linked Pages destinations. It runs every Monday and on manual dispatch. It only reports changes. New descriptions and links require editorial review.
 
+## Skills, work history and contact
+
+Edit `scripts/career.mjs` to change the skills, case studies and experience timeline. `scripts/skill-icons.mjs` holds local icon paths. Keep the accompanying [icon credits](assets/vendor/skill-icons-LICENSE.txt) with them. The public phone, email and professional profile links live in `scripts/build.mjs`. When changing contact details, check that the links inside the PDF match.
+
+Replace `assets/Puneet-Kumar-Resume.pdf` with the reviewed one-page public résumé, then run the build and checks above. Verify the download from the homepage, experience section and footer. Never add the source documents or personal folder to the repository.
+
 ## Interactive hardware
 
-The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance picker remembers your choice in local storage. Each page opens quietly. Use the waveform button or Alt/Option+Shift+M for original ambient music and short interaction tones. The browser synthesizes stereo chords with overlapping fades. Hidden tabs pause the music. Turning it off releases the audio context. No audio files, microphone access or system volume changes are needed.
+The home page follows one order through an API, Kafka and storage. [The model](assets/machine.js) generates the geometry, textures and lighting locally. Scroll, drag across the model or activate it with Enter or Space. The SVG stays usable without WebGL or with data saving enabled. Reduced motion disables the scroll choreography. The appearance picker remembers your choice in local storage. New visitors start with sound off. Use the waveform button or Alt/Option+Shift+M for original ambient music and short interaction tones. The eight portfolio pages remember the choice and the current tab’s place in the score. If the browser blocks playback, the next tap or keypress resumes it. Muting clears the saved position. If storage is disabled, use the sound control on each page. The browser synthesizes stereo chords with overlapping fades. Hidden tabs pause the music. Turning it off releases the audio context. No audio files, microphone access or system volume changes are needed.
 
 For routine edits, use the build command above. To rebuild the optional browser runtime, use the [entry module](scripts/three-entry.mjs) and keep the [Three.js MIT license](assets/vendor/three-LICENSE.txt) alongside the bundle.
 
